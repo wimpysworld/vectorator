@@ -1,0 +1,37 @@
+# Maintainer: Martin Wimpress <code@wimpy.world>
+# shellcheck shell=bash disable=SC2034,SC2154
+
+pkgname=vectorator
+pkgver=0.11.0
+pkgrel=1
+pkgdesc='Configurable vector window decorator plugin for Wayfire'
+arch=('x86_64')
+url='https://vectorator.wimpys.world'
+license=('MIT')
+depends=('wayfire>=0.11.0' 'wayfire<0.12.0' 'cairo' 'librsvg')
+makedepends=('meson' 'ninja' 'glm' 'gettext')
+options=('!debug')
+
+build() {
+    local src_dir="${srcdir}/src-tree"
+    if [[ ! -d "${src_dir}" ]]; then
+        src_dir="${startdir}/src-tree"
+    fi
+
+    meson setup "${srcdir}/build" "${src_dir}" \
+        --prefix=/usr \
+        --buildtype=release \
+        -Db_lundef=false
+    meson compile -C "${srcdir}/build"
+}
+
+package() {
+    local src_dir="${srcdir}/src-tree"
+    if [[ ! -d "${src_dir}" ]]; then
+        src_dir="${startdir}/src-tree"
+    fi
+
+    meson install -C "${srcdir}/build" --destdir "${pkgdir}"
+    install -Dm644 "${src_dir}/LICENSE" \
+        "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
