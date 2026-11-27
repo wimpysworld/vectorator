@@ -1,5 +1,5 @@
 #include "deco-button-renderer.hpp"
-#include "../vecdecor-config.h"
+#include "../vectorator-config.h"
 
 #include <algorithm>
 #include <array>
@@ -10,7 +10,7 @@
 #include <utility>
 #include <vector>
 
-#ifndef VECDECOR_BUTTON_RENDERER_NO_WAYFIRE
+#ifndef VECTORATOR_BUTTON_RENDERER_NO_WAYFIRE
     #include <wayfire/opengl.hpp>
     #include <wayfire/plugins/common/cairo-util.hpp>
 #endif
@@ -336,7 +336,7 @@ bool render_svg(cairo_t *cr, RsvgHandle *handle,
     return rendered && (cairo_status(cr) == CAIRO_STATUS_SUCCESS);
 }
 
-#ifndef VECDECOR_BUTTON_RENDERER_NO_WAYFIRE
+#ifndef VECTORATOR_BUTTON_RENDERER_NO_WAYFIRE
 class wayfire_uploaded_texture_t : public uploaded_button_texture_t
 {
   public:
@@ -437,7 +437,7 @@ loaded_button_asset_t load_svg_button_asset(
 
 std::string default_button_asset_directory()
 {
-    return VECDECOR_ASSET_DIR;
+    return VECTORATOR_ASSET_DIR;
 }
 
 std::array<button_source_spec_t, BUTTON_VARIANT_COUNT> resolve_button_source_specs(
@@ -585,7 +585,7 @@ button_surface_t rasterize_button_asset(
 
 std::unique_ptr<uploaded_button_texture_t> upload_wayfire_button_texture(cairo_surface_t *surface)
 {
-#ifdef VECDECOR_BUTTON_RENDERER_NO_WAYFIRE
+#ifdef VECTORATOR_BUTTON_RENDERER_NO_WAYFIRE
     (void)surface;
     return {};
 #else
@@ -600,7 +600,7 @@ std::unique_ptr<uploaded_button_texture_t> upload_wayfire_button_texture(cairo_s
 
 button_renderer_dependencies_t wayfire_button_renderer_dependencies()
 {
-#ifdef VECDECOR_BUTTON_RENDERER_NO_WAYFIRE
+#ifdef VECTORATOR_BUTTON_RENDERER_NO_WAYFIRE
     return {
         load_svg_button_document,
         rasterize_button_asset,

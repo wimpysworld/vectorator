@@ -21,7 +21,7 @@ namespace
 {
 button_layout_t read_button_layout()
 {
-    wf::option_wrapper_t<std::string> button_layout{"vecdecor/button_layout"};
+    wf::option_wrapper_t<std::string> button_layout{"vectorator/button_layout"};
     std::string layout = button_layout;
 
     return parse_button_layout(layout);
@@ -146,11 +146,11 @@ void pixdecor_layout_t::create_buttons(const std::vector<button_type_t>& buttons
 /** Regenerate layout using the new size */
 void pixdecor_layout_t::resize(int width, int height)
 {
-    wf::option_wrapper_t<bool> maximized_borders{"vecdecor/maximized_borders"};
-    wf::option_wrapper_t<int> left_button_spacing{"vecdecor/left_button_spacing"};
-    wf::option_wrapper_t<int> right_button_spacing{"vecdecor/right_button_spacing"};
-    wf::option_wrapper_t<int> left_button_x_offset{"vecdecor/left_button_x_offset"};
-    wf::option_wrapper_t<int> right_button_x_offset{"vecdecor/right_button_x_offset"};
+    wf::option_wrapper_t<bool> maximized_borders{"vectorator/maximized_borders"};
+    wf::option_wrapper_t<int> left_button_spacing{"vectorator/left_button_spacing"};
+    wf::option_wrapper_t<int> right_button_spacing{"vectorator/right_button_spacing"};
+    wf::option_wrapper_t<int> left_button_x_offset{"vectorator/left_button_x_offset"};
+    wf::option_wrapper_t<int> right_button_x_offset{"vectorator/right_button_x_offset"};
 
     const int layout_width  = std::max(0, width);
     const int layout_height = std::max(0, height);

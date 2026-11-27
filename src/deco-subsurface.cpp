@@ -36,11 +36,11 @@ namespace wf
 {
 namespace pixdecor
 {
-wf::option_wrapper_t<std::string> titlebar_opt{"vecdecor/titlebar"};
-wf::option_wrapper_t<bool> enable_shade{"vecdecor/enable_shade"};
-wf::option_wrapper_t<std::string> title_font{"vecdecor/title_font"};
-wf::option_wrapper_t<bool> maximized_borders{"vecdecor/maximized_borders"};
-wf::option_wrapper_t<int> title_text_align{"vecdecor/title_text_align"};
+wf::option_wrapper_t<std::string> titlebar_opt{"vectorator/titlebar"};
+wf::option_wrapper_t<bool> enable_shade{"vectorator/enable_shade"};
+wf::option_wrapper_t<std::string> title_font{"vectorator/title_font"};
+wf::option_wrapper_t<bool> maximized_borders{"vectorator/maximized_borders"};
+wf::option_wrapper_t<int> title_text_align{"vectorator/title_text_align"};
 
 class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_interaction_t,
     public wf::touch_interaction_t

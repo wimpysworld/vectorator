@@ -16,7 +16,7 @@ deco_button_renderer_dep = declare_dependency(
         dependencies: [wayfire, cairo, librsvg, deco_geometry_dep],
         link_with: deco_button_renderer)
 
-vecdecor = shared_module('vecdecor',
+vectorator = shared_module('vectorator',
         [
             'decoration.cpp',
             'deco-background-renderer.cpp',

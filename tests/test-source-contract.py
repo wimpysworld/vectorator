@@ -139,7 +139,7 @@ RETAINED_IDENTIFIERS = {
     },
     "deco-theme.hpp": {
         "background_renderer_t background_renderer",
-        'rounded_corner_radius{"vecdecor/rounded_corner_radius"}',
+        'rounded_corner_radius{"vectorator/rounded_corner_radius"}',
     },
     "shade.hpp": {
         "shade_state_model_t state",
@@ -221,10 +221,10 @@ class SourceContractTest(unittest.TestCase):
     def test_removed_public_option_selectors_stay_removed(self):
         for option in sorted(REMOVED_OPTIONS):
             with self.subTest(option=option):
-                pattern = re.escape(f'vecdecor/{option}')
+                pattern = re.escape(f'vectorator/{option}')
                 self.assertFalse(
                     self.locations_with_pattern(pattern),
-                    f"removed public option selector vecdecor/{option} returned",
+                    f"removed public option selector vectorator/{option} returned",
                 )
 
     def test_removed_effect_selectors_and_shaders_stay_removed(self):

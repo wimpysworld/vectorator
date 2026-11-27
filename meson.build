@@ -1,5 +1,5 @@
 project(
-    'vecdecor',
+    'vectorator',
     'c',
     'cpp',
     version: '0.11.0',
@@ -20,17 +20,17 @@ glm = dependency('glm')
 cairo = dependency('cairo')
 librsvg = dependency('librsvg-2.0')
 
-vecdecor_data_dir = get_option('datadir')
-if not vecdecor_data_dir.startswith('/')
-    vecdecor_data_dir = join_paths(get_option('prefix'), vecdecor_data_dir)
+vectorator_data_dir = get_option('datadir')
+if not vectorator_data_dir.startswith('/')
+    vectorator_data_dir = join_paths(get_option('prefix'), vectorator_data_dir)
 endif
-vecdecor_asset_dir = join_paths(vecdecor_data_dir, 'vecdecor', 'buttons')
-vecdecor_config = configuration_data()
-vecdecor_config.set_quoted('VECDECOR_ASSET_DIR', vecdecor_asset_dir)
-vecdecor_config_header = configure_file(
-    input: 'src/vecdecor-config.h.in',
-    output: 'vecdecor-config.h',
-    configuration: vecdecor_config,
+vectorator_asset_dir = join_paths(vectorator_data_dir, 'vectorator', 'buttons')
+vectorator_config = configuration_data()
+vectorator_config.set_quoted('VECTORATOR_ASSET_DIR', vectorator_asset_dir)
+vectorator_config_header = configure_file(
+    input: 'src/vectorator-config.h.in',
+    output: 'vectorator-config.h',
+    configuration: vectorator_config,
 )
 
 subdir('src')

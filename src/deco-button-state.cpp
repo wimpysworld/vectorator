@@ -137,7 +137,7 @@ double button_animation_t::value() const
 
 const std::string& button_animation_t::duration_option_name()
 {
-    static const std::string name = "vecdecor/button_hover_duration";
+    static const std::string name = "vectorator/button_hover_duration";
     return name;
 }
 

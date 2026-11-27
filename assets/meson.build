@@ -25,5 +25,5 @@ install_data(
         'buttons/close-inactive-hover.svg',
         'buttons/close-inactive-pressed.svg',
     ],
-    install_dir: vecdecor_asset_dir,
+    install_dir: vectorator_asset_dir,
 )
