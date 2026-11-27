@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="window-clip">
+      <rect x="4" y="4" width="56" height="56" rx="10.5"/>
+    </clipPath>
+    <linearGradient id="body-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1e2e"/>
+      <stop offset="100%" stop-color="#181825"/>
+    </linearGradient>
+    <linearGradient id="frame-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#89b4fa"/>
+      <stop offset="55%" stop-color="#74c7ec"/>
+      <stop offset="100%" stop-color="#b4befe"/>
+    </linearGradient>
+    <linearGradient id="v-stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#74c7ec"/>
+      <stop offset="50%" stop-color="#89b4fa"/>
+      <stop offset="100%" stop-color="#b4befe"/>
+    </linearGradient>
+  </defs>
+  <g id="window-interior" clip-path="url(#window-clip)">
+    <rect x="4" y="4" width="56" height="56" fill="url(#body-bg)"/>
+    <rect x="4" y="4" width="56" height="17" fill="#313244"/>
+    <line x1="4" y1="21" x2="60" y2="21" stroke="#45475a" stroke-width="1.5"/>
+    <rect x="10.5" y="11.5" width="11" height="3" rx="1.5" fill="#6c7086"/>
+    <g id="titlebar-buttons">
+      <circle cx="30" cy="13" r="3.3" fill="#f9e2af"/>
+      <circle cx="40" cy="13" r="3.3" fill="#a6e3a1"/>
+      <circle cx="50" cy="13" r="3.3" fill="#f38ba8"/>
+    </g>
+    <g id="vector-emblem">
+      <line x1="16" y1="49.5" x2="48" y2="49.5" stroke="#74c7ec" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="16" cy="49.5" r="2.4" fill="#74c7ec"/>
+      <circle cx="48" cy="49.5" r="2.4" fill="#b4befe"/>
+      <path d="M 18.5 28.5 L 32 49.5 L 45.5 28.5" fill="none" stroke="url(#v-stroke)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="29.2" y="46.7" width="5.6" height="5.6" rx="1.2" fill="#1e1e2e" stroke="#cdd6f4" stroke-width="2.2"/>
+    </g>
+  </g>
+  <rect id="window-frame" x="4" y="4" width="56" height="56" rx="10.5" fill="none" stroke="url(#frame-stroke)" stroke-width="3.4"/>
+</svg>

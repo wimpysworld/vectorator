@@ -27,3 +27,8 @@ install_data(
     ],
     install_dir: vectorator_asset_dir,
 )
+
+install_data(
+    'plugin-vectorator.svg',
+    install_dir: join_paths(get_option('datadir'), 'wcm', 'icons'),
+)
