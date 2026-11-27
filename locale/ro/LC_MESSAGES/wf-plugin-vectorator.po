@@ -12,8 +12,8 @@ msgstr ""
 "X-Generator: Poedit 3.7\n"
 
 #. (itstool) path: plugin/_short
-msgid "Vecdecor"
-msgstr "Vecdecor"
+msgid "Vectorator"
+msgstr "Vectorator"
 
 #. (itstool) path: plugin/_long
 msgid "A highly configurable and optionally fancy decorator plugin for Wayfire."
@@ -64,7 +64,7 @@ msgid "Whether or not to render side and bottom decorations on maximized windows
 msgstr "Dacă să se deseneze decorațiile laterale și de jos pe ferestrele maximizate sau nu."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:42
+#: metadata/vectorator.xml:42
 msgid "Decoration disabled for specified window types"
 msgstr "Decorarea dezactivată pentru tipurile specificate de ferestre"
 
@@ -141,7 +141,7 @@ msgid "Right"
 msgstr "Dreapta"
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:94
+#: metadata/vectorator.xml:94
 msgid "Rounded Corner Radius"
 msgstr "Raza colțurilor rotunjite"
 
@@ -290,8 +290,8 @@ msgid "Enable Shade Effect"
 msgstr "Activează efectul de restrângere"
 
 #. (itstool) path: option/_long
-msgid "Use the axis binding or scroll on the titlebar of Vecdecor windows to shade windows into their respective titlebars."
-msgstr "Folosiți asocierea de axă sau derulați pe bara de titlu a ferestrelor decorate de Vecdecor pentru a le restrânge în barele de titlu respective."
+msgid "Use the axis binding or scroll on the titlebar of Vectorator windows to shade windows into their respective titlebars."
+msgstr "Folosiți asocierea de axă sau derulați pe bara de titlu a ferestrelor decorate de Vectorator pentru a le restrânge în barele de titlu respective."
 
 #. (itstool) path: option/_short
 msgid "Shade Duration"
@@ -318,21 +318,21 @@ msgid "Toggles shade for the active window."
 msgstr "Comută restrângerea ferestrei active."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:21
+#: metadata/vectorator.xml:21
 msgid "Titlebar Height"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:22
+#: metadata/vectorator.xml:22
 msgid "Sets the titlebar height in logical pixels. A value of 0 selects automatic sizing."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:93
+#: metadata/vectorator.xml:93
 msgid "Button Size"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:94
+#: metadata/vectorator.xml:94
 msgid "Sets the button size in logical pixels. A value of 0 selects automatic sizing."
 msgstr ""

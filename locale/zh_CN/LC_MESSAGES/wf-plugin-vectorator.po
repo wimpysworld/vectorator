@@ -11,8 +11,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. (itstool) path: plugin/_short
-msgid "Vecdecor"
-msgstr "Vecdecor"
+msgid "Vectorator"
+msgstr "Vectorator"
 
 #. (itstool) path: plugin/_long
 msgid "A highly configurable and optionally fancy decorator plugin for Wayfire."
@@ -63,7 +63,7 @@ msgid "Whether or not to render side and bottom decorations on maximized windows
 msgstr "是否在最大化窗口上渲染侧面和底部装饰。"
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:42
+#: metadata/vectorator.xml:42
 msgid "Decoration disabled for specified window types"
 msgstr "为指定的窗口类型禁用装饰"
 
@@ -140,7 +140,7 @@ msgid "Right"
 msgstr "右对齐"
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:94
+#: metadata/vectorator.xml:94
 msgid "Rounded Corner Radius"
 msgstr "圆角半径"
 
@@ -289,8 +289,8 @@ msgid "Enable Shade Effect"
 msgstr "启用卷影效果"
 
 #. (itstool) path: option/_long
-msgid "Use the axis binding or scroll on the titlebar of Vecdecor windows to shade windows into their respective titlebars."
-msgstr "使用轴绑定或在 Vecdecor 窗口的标题栏上滚动，以将窗口卷影到其各自的标题栏中。"
+msgid "Use the axis binding or scroll on the titlebar of Vectorator windows to shade windows into their respective titlebars."
+msgstr "使用轴绑定或在 Vectorator 窗口的标题栏上滚动，以将窗口卷影到其各自的标题栏中。"
 
 #. (itstool) path: option/_short
 msgid "Shade Duration"
@@ -317,21 +317,21 @@ msgid "Toggles shade for the active window."
 msgstr "切换活动窗口的卷影状态。"
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:21
+#: metadata/vectorator.xml:21
 msgid "Titlebar Height"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:22
+#: metadata/vectorator.xml:22
 msgid "Sets the titlebar height in logical pixels. A value of 0 selects automatic sizing."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:93
+#: metadata/vectorator.xml:93
 msgid "Button Size"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:94
+#: metadata/vectorator.xml:94
 msgid "Sets the button size in logical pixels. A value of 0 selects automatic sizing."
 msgstr ""
