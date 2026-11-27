@@ -331,6 +331,20 @@ void test_shade_animation_duration_wiring()
     expect(!animation.direction(),
         "shade_animation_t forwards reversal to the Wayfire duration");
 }
+
+void test_csd_kept_top_offset()
+{
+    expect(vectorator::resolve_shade_kept_top(30, true, 100.0, 125.0) == 30,
+        "server-side decorations keep their configured titlebar height without client offset");
+    expect(vectorator::resolve_shade_kept_top(45, false, 100.0, 125.0) == 70,
+        "client-side decorations add the top client margin above the titlebar");
+    expect(vectorator::resolve_shade_kept_top(45, false, 0.0, 0.0) == 45,
+        "maximised client-side decorations with no top margin keep the titlebar height");
+    expect(vectorator::resolve_shade_kept_top(45, false, 50.0, 40.0) == 45,
+        "negative client top offsets clamp to zero");
+    expect(vectorator::resolve_shade_kept_top(30, false, 100.0, 125.0) == 55,
+        "live CSD titlebar height updates preserve the client top offset");
+}
 }
 
 int main()
@@ -342,5 +356,6 @@ int main()
     test_production_animation_and_frame_actions();
     test_completed_shade_height_refresh();
     test_shade_animation_duration_wiring();
+    test_csd_kept_top_offset();
     return failures == 0 ? 0 : 1;
 }

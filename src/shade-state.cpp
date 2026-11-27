@@ -163,5 +163,16 @@ void apply_shade_control(bool enabled, bool shade, bool view_mapped,
         actions.animate();
     }
 }
+
+int resolve_shade_kept_top(int titlebar_height, bool has_server_decoration,
+    double surface_top, double view_top)
+{
+    if (has_server_decoration)
+    {
+        return titlebar_height;
+    }
+
+    return titlebar_height + std::max(0, static_cast<int>(view_top - surface_top));
+}
 }
 }
