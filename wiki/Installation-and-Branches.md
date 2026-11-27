@@ -70,6 +70,45 @@ The `ninja -C build install` command installs these files under your configured 
 | WCM plugin icon (`wayfire-0.10`) | `<datadir>/wcm/icons/plugin-vectorator.svg` | Displays the Vectorator icon under **Effects** in WCM. |
 | Translation catalogues | `<prefix>/share/locale/<lang>/LC_MESSAGES/wf-plugin-vectorator.mo` | Compiled catalogues for `es_ES`, `ro`, and `zh_CN`. |
 
+## NixOS (flake overlay)
+
+The repository flake exports `overlays.default` instead of `packages`, so `pkgs.vectorator` builds against the Wayfire version in your NixOS `nixpkgs` input. Choose the branch that matches your NixOS Wayfire version:
+
+- Wayfire `0.10`: `github:wimpysworld/vectorator/wayfire-0.10`
+- Wayfire `0.11`: `github:wimpysworld/vectorator`
+
+Add the input to your system `flake.nix`, apply `vectorator.overlays.default`, and enable the plugin in `programs.wayfire.plugins`:
+
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    vectorator.url = "github:wimpysworld/vectorator";
+    # Use "github:wimpysworld/vectorator/wayfire-0.10" for Wayfire 0.10.
+  };
+
+  outputs =
+    { nixpkgs, vectorator, ... }:
+    {
+      nixosConfigurations.my-host = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          (
+            { pkgs, ... }:
+            {
+              nixpkgs.overlays = [ vectorator.overlays.default ];
+              programs.wayfire = {
+                enable = true;
+                plugins = [ pkgs.vectorator ];
+              };
+            }
+          )
+        ];
+      };
+    };
+}
+```
+
 ## Nix development shell and checks
 
 Each branch pins a matching Wayfire version in `flake.nix` (`0.11.0` on `main`, `0.10.1` on `wayfire-0.10`) and provides a `justfile` for local verification.

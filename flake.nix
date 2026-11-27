@@ -25,21 +25,6 @@
         };
       };
 
-      packages = forAllSystems (
-        system:
-        let
-          pkgs = import nixpkgs { inherit system; };
-          vectorator = pkgs.callPackage ./nix/package.nix {
-            inherit version;
-            src = self;
-          };
-        in
-        {
-          inherit vectorator;
-          default = vectorator;
-        }
-      );
-
       devShells = forAllSystems (
         system:
         let

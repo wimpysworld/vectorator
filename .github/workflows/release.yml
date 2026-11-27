@@ -21,7 +21,6 @@ jobs:
       build_deb: ${{ steps.resolve.outputs.build_deb }}
       build_rpm: ${{ steps.resolve.outputs.build_rpm }}
       build_arch: ${{ steps.resolve.outputs.build_arch }}
-      move_latest: ${{ steps.resolve.outputs.move_latest }}
       publish: ${{ steps.resolve.outputs.publish }}
     steps:
       - name: Resolve release targets
@@ -39,7 +38,6 @@ jobs:
               build_deb="true"
               build_rpm="true"
               build_arch="false"
-              move_latest="false"
               publish="true"
             elif [[ "$REF_NAME" =~ ^v0\.11\.[0-9]+$ ]]; then
               line="0.11"
@@ -47,7 +45,6 @@ jobs:
               build_deb="false"
               build_rpm="false"
               build_arch="true"
-              move_latest="true"
               publish="true"
             else
               echo "ERROR: release tag '${REF_NAME}' must match ^v0.(10|11).[0-9]+$ (pre-releases are not supported)" >&2
@@ -60,7 +57,6 @@ jobs:
               build_deb="true"
               build_rpm="true"
               build_arch="false"
-              move_latest="false"
               publish="false"
             elif [[ "$REF_NAME" == "main" ]]; then
               line="0.11"
@@ -68,7 +64,6 @@ jobs:
               build_deb="false"
               build_rpm="false"
               build_arch="true"
-              move_latest="false"
               publish="false"
             else
               echo "ERROR: workflow_dispatch must run on 'wayfire-0.10' or 'main' (got '${REF_NAME}')" >&2
@@ -85,7 +80,6 @@ jobs:
             printf 'build_deb=%s\n' "$build_deb"
             printf 'build_rpm=%s\n' "$build_rpm"
             printf 'build_arch=%s\n' "$build_arch"
-            printf 'move_latest=%s\n' "$move_latest"
             printf 'publish=%s\n' "$publish"
           } >> "$GITHUB_OUTPUT"
 
@@ -222,8 +216,19 @@ jobs:
       - name: Use the FlakeHub cache
         uses: DeterminateSystems/flakehub-cache-action@3ac6f3c19fc52eeb1408fd434bd1b4ed4266bf25
 
-      - name: Build Nix package
-        run: nix build .#vectorator --no-link
+      - name: Verify flake exports overlay only
+        shell: bash
+        run: |
+          set -euo pipefail
+          flake_json=$(nix flake show --json)
+          jq -e '(if .inventory? then .inventory else . end) | has("packages") | not' <<< "$flake_json"
+          jq -e 'if .inventory? then (.inventory.overlays.output.children | has("default")) else (.overlays | has("default")) end' <<< "$flake_json"
+
+      - name: Build Nix overlay package
+        shell: bash
+        run: |
+          set -euo pipefail
+          nix build --no-link --impure --expr 'let f = builtins.getFlake ("path:" + toString ./.); pkgs = import f.inputs.nixpkgs { system = builtins.currentSystem; overlays = [ f.overlays.default ]; }; in pkgs.vectorator'
 
   publish:
     name: Publish release
@@ -251,7 +256,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Download package artifacts
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -293,14 +298,12 @@ jobs:
 
           - Debian and Ubuntu: [apt.wimpys.world](https://apt.wimpys.world/#vectorator)
           - Fedora and openSUSE: [rpm.wimpys.world](https://rpm.wimpys.world/#vectorator)
-          - Nix and NixOS: [nix.wimpys.world](https://nix.wimpys.world/#vectorator)
           EOF
           elif [[ "$RELEASE_LINE" == "0.11" ]]; then
             cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
           ## Install
 
           - Arch Linux: [pkg.wimpys.world](https://pkg.wimpys.world/#vectorator)
-          - Nix and NixOS: [nix.wimpys.world](https://nix.wimpys.world/#vectorator)
           EOF
           else
             echo "ERROR: unsupported release line '${RELEASE_LINE}'" >&2
@@ -315,20 +318,3 @@ jobs:
           fail_on_unmatched_files: true
           files: artifacts/*
           body_path: ${{ runner.temp }}/release-notes.md
-
-      - name: Move latest tag
-        if: ${{ needs.resolve.outputs.move_latest == 'true' && !contains(github.ref_name, '-') }}
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          # Nix cannot see the tag, so record the version in a commit on top of it.
-          git checkout --detach "${RELEASE_TAG}^{commit}"
-          if [[ -f nix/package.nix ]]; then
-            printf '%s\n' "${RELEASE_TAG#v}" > nix/version
-            git add nix/version
-            git -c user.name="github-actions[bot]" \
-              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit --message "chore(nix): set the package version to ${RELEASE_TAG#v}"
-          fi
-          git tag --force latest HEAD
-          git push --force origin refs/tags/latest
