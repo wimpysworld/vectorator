@@ -19,7 +19,8 @@
           wayfirePkgConfig = pkgs.runCommand "wayfire-pkg-config" { } ''
             mkdir -p $out/lib/pkgconfig
             substitute ${pkgs.wayfire}/lib/pkgconfig/wayfire.pc $out/lib/pkgconfig/wayfire.pc \
-              --replace-fail 'metadatadir=''${prefix}/share/wayfire/metadata' 'metadatadir=/usr/share/wayfire/metadata'
+              --replace-fail 'metadatadir=''${prefix}/share/wayfire/metadata' 'metadatadir=/usr/share/wayfire/metadata' \
+              --replace-fail 'plugindir=''${libdir}/wayfire' 'plugindir=/usr/lib/wayfire'
           '';
           wayfireUncrustifyConfig = pkgs.runCommand "wayfire-uncrustify.ini" { } ''
             substitute ${pkgs.wayfire.src}/uncrustify.ini $out \

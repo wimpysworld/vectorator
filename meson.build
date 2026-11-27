@@ -15,9 +15,24 @@ add_project_arguments(['-DWLR_USE_UNSTABLE'], language: ['cpp', 'c'])
 add_project_arguments(['-DWAYFIRE_PLUGIN'], language: ['cpp', 'c'])
 add_project_link_arguments(['-rdynamic','-fPIC'], language:'cpp')
 
-wayfire = dependency('wayfire', version: ['>=0.10.1', '<0.11.0'])
+wayfire = dependency('wayfire', version: ['>=0.10.0', '<0.11.0'])
 cairo = dependency('cairo')
 librsvg = dependency('librsvg-2.0')
+
+plugindir = get_option('plugindir')
+if plugindir == ''
+    plugindir = wayfire.get_variable(pkgconfig: 'plugindir')
+endif
+
+metadatadir = get_option('metadatadir')
+if metadatadir == ''
+    metadatadir = wayfire.get_variable(pkgconfig: 'metadatadir')
+endif
+
+icondir = get_option('icondir')
+if icondir == ''
+    icondir = join_paths(get_option('datadir'), 'wcm', 'icons')
+endif
 
 vectorator_data_dir = get_option('datadir')
 if not vectorator_data_dir.startswith('/')

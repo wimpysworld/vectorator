@@ -1,0 +1,3 @@
+option('plugindir', type: 'string', value: '', description: 'Override Wayfire plugin install directory')
+option('metadatadir', type: 'string', value: '', description: 'Override Wayfire metadata XML install directory')
+option('icondir', type: 'string', value: '', description: 'Override WCM/Wayfire plugin icon install directory')
