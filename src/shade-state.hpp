@@ -92,5 +92,7 @@ class shade_production_adapter_t
 
 void apply_shade_control(bool enabled, bool shade, bool view_mapped,
     bool transformer_present, const shade_control_actions_t& actions);
+int resolve_shade_kept_top(int titlebar_height, bool has_server_decoration,
+    double surface_top, double view_top);
 }
 }

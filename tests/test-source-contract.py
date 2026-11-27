@@ -337,6 +337,16 @@ class SourceContractTest(unittest.TestCase):
             shade_source,
             "live title height updates must request a margin and rendering refresh",
         )
+        self.assertIn(
+            "get_kept_top()",
+            shade_source,
+            "CSD Shade must include the client top offset when rendering and hit-testing",
+        )
+        self.assertIn(
+            "resolve_shade_kept_top(",
+            shade_source,
+            "CSD Shade must compute the kept top height via resolve_shade_kept_top",
+        )
 
     def test_unmapped_views_skip_decoration_updates(self):
         source = self.sources[SOURCE_ROOT / "decoration.cpp"]
