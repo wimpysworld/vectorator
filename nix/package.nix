@@ -6,6 +6,7 @@
   pkg-config,
   gettext,
   wayfire,
+  glm,
   cairo,
   librsvg,
   libdrm,
@@ -28,6 +29,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     wayfire
+    glm
     cairo
     librsvg
     libdrm
@@ -38,7 +40,7 @@ stdenv.mkDerivation {
   mesonFlags = [
     "-Dplugindir=lib/wayfire"
     "-Dmetadatadir=share/wayfire/metadata"
-    "-Dicondir=share/wcm/icons"
+    "-Dicondir=share/wayfire/icons"
   ];
 
   meta = {
