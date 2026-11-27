@@ -58,6 +58,15 @@ struct layout_bounds_t
     bool contains(int px, int py) const;
 };
 
+enum class resize_strip_axis_t
+{
+    horizontal,
+    vertical,
+};
+
+layout_bounds_t resolve_resize_strip_bounds(layout_bounds_t bounds,
+    resize_strip_axis_t axis, int input_size, int min_resize_handle_size);
+
 int resolve_title_area_height(int title_height, int border, bool maximized);
 layout_bounds_t resolve_content_box(int total_width, int total_height,
     int offset_x, int offset_y);
@@ -148,6 +157,7 @@ class layout_input_model_t
     layout_input_response_t release();
     layout_input_response_t axis(int delta) const;
     layout_input_response_t focus_lost(bool clear_double_click);
+    std::uint32_t cursor_resize_edges() const;
 
     const std::vector<layout_button_state_t>& button_states() const;
 

@@ -722,6 +722,88 @@ void test_content_box_and_region_subtraction()
         !floating.contains(100, 600),
         "left, right, and bottom borders remain outside the subtracted content box");
 }
+
+void test_zero_thickness_resize_strips_and_cursor_consistency()
+{
+    constexpr std::uint32_t edge_top  = 1u << 0;
+    constexpr std::uint32_t edge_left = 1u << 2;
+    constexpr int min_handle = 5;
+
+    const auto top_zero = vectorator::resolve_resize_strip_bounds(
+        {0, -1, 305, 0}, vectorator::resize_strip_axis_t::horizontal, 5, min_handle);
+    expect((top_zero.x == -5) && (top_zero.y == -6) &&
+        (top_zero.width == 315) && (top_zero.height == 11),
+        "zero-thickness top resize strip clamps height to 1 before expansion");
+
+    const auto left_zero = vectorator::resolve_resize_strip_bounds(
+        {-1, 0, 0, 205}, vectorator::resize_strip_axis_t::vertical, 5, min_handle);
+    expect((left_zero.x == -6) && (left_zero.y == -5) &&
+        (left_zero.width == 11) && (left_zero.height == 215),
+        "zero-thickness left resize strip clamps width to 1 before expansion");
+
+    const auto thick_top = vectorator::resolve_resize_strip_bounds(
+        {0, 5, 305, -5}, vectorator::resize_strip_axis_t::horizontal, 10, min_handle);
+    expect((thick_top.x == 0) && (thick_top.y == -5) &&
+        (thick_top.width == 305) && (thick_top.height == 15),
+        "thick border top resize strip preserves negative base height and expands vertically");
+
+    const auto thick_left = vectorator::resolve_resize_strip_bounds(
+        {5, 0, -5, 205}, vectorator::resize_strip_axis_t::vertical, 10, min_handle);
+    expect((thick_left.x == -5) && (thick_left.y == 0) &&
+        (thick_left.width == 15) && (thick_left.height == 205),
+        "thick border left resize strip preserves negative base width and expands horizontally");
+
+    fake_timer_t timer;
+    vectorator::layout_input_model_t model{timer};
+    model.set_targets({
+            {0, vectorator::layout_target_kind_t::button, {270, 2, 20, 20},
+                vectorator::BUTTON_CLOSE, 0},
+            {1, vectorator::layout_target_kind_t::resize, top_zero,
+                vectorator::BUTTON_CLOSE, edge_top},
+            {2, vectorator::layout_target_kind_t::resize, left_zero,
+                vectorator::BUTTON_CLOSE, edge_left},
+            {3, vectorator::layout_target_kind_t::move, {4, 2, 260, 32},
+                vectorator::BUTTON_CLOSE, 0},
+        });
+
+    /* Row y == 4 is the extra row added by the zero-thickness clamp; cursor and grab must agree. */
+    model.motion(100, 4);
+    expect(model.cursor_resize_edges() == edge_top,
+        "clamped top resize row reports top resize cursor edges");
+    const auto top_press = model.press();
+    expect((top_press.action == vectorator::DECORATION_ACTION_RESIZE) &&
+        (top_press.edges == edge_top),
+        "clicking the clamped top resize row starts a top resize");
+
+    /* Corner hit reports both edges in cursor and press. */
+    model.motion(4, 4);
+    expect(model.cursor_resize_edges() == (edge_top | edge_left),
+        "top-left corner reports combined resize cursor edges");
+    const auto corner_press = model.press();
+    expect((corner_press.action == vectorator::DECORATION_ACTION_RESIZE) &&
+        (corner_press.edges == (edge_top | edge_left)),
+        "clicking the top-left corner starts a combined corner resize");
+
+    /* Just below the resize strip on the titlebar move area: no resize cursor, no resize grab. */
+    model.motion(100, 5);
+    expect(model.cursor_resize_edges() == 0,
+        "titlebar move area below the top resize strip reports no resize cursor");
+    const auto title_press = model.press();
+    expect(title_press.action == vectorator::DECORATION_ACTION_NONE,
+        "clicking the titlebar move area does not start a resize");
+    model.release();
+
+    /* Button overlapping the top resize strip: button takes precedence over resize. */
+    model.motion(275, 4);
+    expect(model.cursor_resize_edges() == 0,
+        "button overlapping the top resize strip reports no resize cursor");
+    const auto button_press = model.press();
+    expect(button_press.action == vectorator::DECORATION_ACTION_NONE,
+        "clicking a button overlapping the top resize strip does not start a resize");
+    const auto button_release = model.release();
+    expect(button_release.action == vectorator::DECORATION_ACTION_CLOSE,
+        "releasing the button still activates its button action");
+}
 }
 
 int main()
@@ -740,5 +822,6 @@ int main()
     test_titlebar_drag_clears_double_click();
     test_title_area_height_avoids_content_overlap();
     test_content_box_and_region_subtraction();
+    test_zero_thickness_resize_strips_and_cursor_consistency();
     return failures == 0 ? 0 : 1;
 }

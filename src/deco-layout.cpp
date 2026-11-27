@@ -37,6 +37,28 @@ wf::geometry_t to_geometry(const geometry::logical_bounds_t& bounds)
     };
 }
 
+wf::geometry_t expand_resize_geometry(wf::geometry_t geometry,
+    decoration_area_type_t type, int input_size)
+{
+    const auto axis = ((type == DECORATION_AREA_RESIZE_TOP) ||
+        (type == DECORATION_AREA_RESIZE_BOTTOM)) ?
+        resize_strip_axis_t::horizontal : resize_strip_axis_t::vertical;
+    const auto expanded = resolve_resize_strip_bounds(
+        {
+            static_cast<int>(geometry.x),
+            static_cast<int>(geometry.y),
+            static_cast<int>(geometry.width),
+            static_cast<int>(geometry.height),
+        },
+        axis, input_size, MIN_RESIZE_HANDLE_SIZE);
+    return {
+        static_cast<double>(expanded.x),
+        static_cast<double>(expanded.y),
+        static_cast<double>(expanded.width),
+        static_cast<double>(expanded.height),
+    };
+}
+
 wf::geometry_t expanded_move_geometry(const geometry::logical_bounds_t& bounds,
     int outer_edge, int title_y, int title_height)
 {
@@ -380,23 +402,10 @@ void vectorator_layout_t::rebuild_input_targets()
         }
 
         auto geometry = area.get_geometry();
-        const double input_size = theme.get_input_size();
+        const int input_size = theme.get_input_size();
         if (area.get_type() & DECORATION_AREA_RESIZE_BIT)
         {
-            if (input_size <= MIN_RESIZE_HANDLE_SIZE)
-            {
-                geometry = wf::expand_geometry_by_margins(geometry,
-                    wf::decoration_margins_t{input_size, input_size, input_size, input_size});
-            } else if ((area.get_type() == DECORATION_AREA_RESIZE_TOP) ||
-                       (area.get_type() == DECORATION_AREA_RESIZE_BOTTOM))
-            {
-                geometry = wf::expand_geometry_by_margins(geometry,
-                    wf::decoration_margins_t{0, 0, input_size, input_size});
-            } else
-            {
-                geometry = wf::expand_geometry_by_margins(geometry,
-                    wf::decoration_margins_t{input_size, input_size, 0, 0});
-            }
+            geometry = expand_resize_geometry(geometry, area.get_type(), input_size);
         }
 
         add_target(id, area, geometry);
@@ -481,8 +490,8 @@ nonstd::observer_ptr<decoration_area_t> vectorator_layout_t::find_area_at(
 {
     for (auto& area : this->layout_areas)
     {
-        auto g   = area->get_geometry();
-        double b = theme.get_input_size();
+        auto g = area->get_geometry();
+        int b  = theme.get_input_size();
         if (area->get_type() & DECORATION_AREA_MOVE_BIT)
         {
             continue;
@@ -490,23 +499,7 @@ nonstd::observer_ptr<decoration_area_t> vectorator_layout_t::find_area_at(
 
         if (area->get_type() & DECORATION_AREA_RESIZE_BIT)
         {
-            if (b <= MIN_RESIZE_HANDLE_SIZE)
-            {
-                g = wf::expand_geometry_by_margins(g, wf::decoration_margins_t{b, b, b, b});
-            } else if ((area->get_type() == DECORATION_AREA_RESIZE_TOP) ||
-                       (area->get_type() == DECORATION_AREA_RESIZE_BOTTOM))
-            {
-                g = wf::expand_geometry_by_margins(g, wf::decoration_margins_t{0, 0, b, b});
-            } else if ((area->get_type() == DECORATION_AREA_RESIZE_LEFT) ||
-                       (area->get_type() == DECORATION_AREA_RESIZE_RIGHT))
-            {
-                g = wf::expand_geometry_by_margins(g, wf::decoration_margins_t{b, b, 0, 0});
-            }
-        }
-
-        if (maximized && (area->get_type() & DECORATION_AREA_MOVE_BIT))
-        {
-            g.height += b;
+            g = expand_resize_geometry(g, area->get_type(), b);
         }
 
         if (g & point)
@@ -544,32 +537,17 @@ uint32_t vectorator_layout_t::calculate_resize_edges() const
     uint32_t edges = 0;
     for (auto& area : layout_areas)
     {
-        auto g   = area->get_geometry();
-        double b = theme.get_input_size();
-        g.width  = g.width ?: 1;
-        g.height = g.height ?: 1;
-        if (area->get_type() & DECORATION_AREA_RESIZE_BIT)
+        if (!(area->get_type() & DECORATION_AREA_RESIZE_BIT))
         {
-            if (b <= MIN_RESIZE_HANDLE_SIZE)
-            {
-                g = wf::expand_geometry_by_margins(g, wf::decoration_margins_t{b, b, b, b});
-            } else if ((area->get_type() == DECORATION_AREA_RESIZE_TOP) ||
-                       (area->get_type() == DECORATION_AREA_RESIZE_BOTTOM))
-            {
-                g = wf::expand_geometry_by_margins(g, wf::decoration_margins_t{0, 0, b, b});
-            } else if ((area->get_type() == DECORATION_AREA_RESIZE_LEFT) ||
-                       (area->get_type() == DECORATION_AREA_RESIZE_RIGHT))
-            {
-                g = wf::expand_geometry_by_margins(g, wf::decoration_margins_t{b, b, 0, 0});
-            }
+            continue;
         }
+
+        auto g = expand_resize_geometry(area->get_geometry(),
+            area->get_type(), theme.get_input_size());
 
         if (g & this->current_input)
         {
-            if (area->get_type() & DECORATION_AREA_RESIZE_BIT)
-            {
-                edges |= (area->get_type() & ~DECORATION_AREA_RESIZE_BIT);
-            }
+            edges |= (area->get_type() & ~DECORATION_AREA_RESIZE_BIT);
         }
     }
 
@@ -579,14 +557,9 @@ uint32_t vectorator_layout_t::calculate_resize_edges() const
 /** Update the cursor based on @current_input */
 void vectorator_layout_t::update_cursor()
 {
-    uint32_t edges = calculate_resize_edges();
     auto area = find_area_at(this->current_input);
-    if (area && (area->get_type() == DECORATION_AREA_BUTTON))
-    {
-        wf::get_core().set_cursor("default");
-        return;
-    }
-
+    uint32_t edges = (area && (area->get_type() & DECORATION_AREA_RESIZE_BIT)) ?
+        calculate_resize_edges() : 0;
     auto cursor_name = edges > 0 ?
         wlr_xcursor_get_resize_name((wlr_edges)edges) : "default";
     wf::get_core().set_cursor(cursor_name);

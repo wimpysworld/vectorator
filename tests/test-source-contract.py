@@ -405,6 +405,31 @@ class SourceContractTest(unittest.TestCase):
             "schedule_instructions must use self->get_content_box()",
         )
 
+    def test_resize_strips_and_cursor_stay_consistent(self):
+        layout_source = self.sources[SOURCE_ROOT / "deco-layout.cpp"]
+        self.assertIn(
+            "resolve_resize_strip_bounds(",
+            layout_source,
+            "deco-layout.cpp must expand resize strips via resolve_resize_strip_bounds",
+        )
+        self.assertEqual(
+            layout_source.count("expand_resize_geometry("),
+            4,
+            "deco-layout.cpp must define and call expand_resize_geometry in rebuild_input_targets, find_area_at, and calculate_resize_edges",
+        )
+        cursor_match = re.search(
+            r"void vectorator_layout_t::update_cursor\(\)\s*\{(.*?)\n\}",
+            layout_source,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(cursor_match, "update_cursor is missing")
+        cursor_body = cursor_match.group(1)
+        self.assertIn(
+            "DECORATION_AREA_RESIZE_BIT",
+            cursor_body,
+            "update_cursor must only query resize edges for resize areas",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

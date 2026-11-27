@@ -82,6 +82,46 @@ bool layout_bounds_t::contains(int px, int py) const
            (static_cast<std::int64_t>(py) < static_cast<std::int64_t>(y) + height);
 }
 
+layout_bounds_t resolve_resize_strip_bounds(layout_bounds_t bounds,
+    resize_strip_axis_t axis, int input_size, int min_resize_handle_size)
+{
+    if (bounds.width == 0)
+    {
+        bounds.width = 1;
+    }
+
+    if (bounds.height == 0)
+    {
+        bounds.height = 1;
+    }
+
+    int left   = 0;
+    int right  = 0;
+    int top    = 0;
+    int bottom = 0;
+    if (input_size <= min_resize_handle_size)
+    {
+        left   = input_size;
+        right  = input_size;
+        top    = input_size;
+        bottom = input_size;
+    } else if (axis == resize_strip_axis_t::horizontal)
+    {
+        top    = input_size;
+        bottom = input_size;
+    } else
+    {
+        left  = input_size;
+        right = input_size;
+    }
+
+    bounds.x     -= left;
+    bounds.y     -= top;
+    bounds.width += left + right;
+    bounds.height += top + bottom;
+    return bounds;
+}
+
 int resolve_title_area_height(int title_height, int border, bool maximized)
 {
     const std::int64_t height = static_cast<std::int64_t>(title_height) +
@@ -407,6 +447,16 @@ layout_input_response_t layout_input_model_t::focus_lost(bool clear_double_click
     }
 
     return response;
+}
+
+std::uint32_t layout_input_model_t::cursor_resize_edges() const
+{
+    if (!current_target || (current_target->kind != layout_target_kind_t::resize))
+    {
+        return 0;
+    }
+
+    return resize_edges_at(current_x, current_y);
 }
 
 const std::vector<layout_button_state_t>& layout_input_model_t::button_states() const
