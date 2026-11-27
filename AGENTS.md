@@ -16,6 +16,14 @@
 - When Felkor moves to Wayfire 0.11, develop shared features on `main`.
 - After that move, keep `wayfire-0.10` maintenance-only and cherry-pick only critical fixes from `main` with `git cherry-pick -x <commit>`.
 
+## Releasing
+
+- Run the `Release` workflow manually with `workflow_dispatch` to verify `.deb`, `.rpm`, Arch, and Nix builds before tagging.
+- For a release that includes Wayfire 0.10 packages, tag `wayfire-0.10` as `v0.10.N` and push `v0.10.N` before pushing `v0.11.N` on `main`.
+- Never publish a GitHub Release for a `v0.10.N` tag. Only `v0.11.*` tags trigger `.github/workflows/release.yml`, which builds `0.10.N` `.deb` and `.rpm` packages when the matching `v0.10.N` tag exists on `origin`.
+- Omit `v0.10.N` for `main`-only patches so Haberdasher keeps the prior `0.10.x` APT and RPM packages while updating Arch and Nix.
+- Use numeric patch tags only (`v0.10.N` and `v0.11.N`), with no pre-release suffix.
+
 ## Prior art
 
 - Study [Windecor](https://gitlab.com/wayfireplugins/windecor) for typed layout, input regions, and decoration state.
