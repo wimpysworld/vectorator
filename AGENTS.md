@@ -1,4 +1,4 @@
-# Vecdecor
+# Vectorator
 
 ## Branch synchronisation
 
@@ -20,5 +20,5 @@
 
 - Study [Windecor](https://gitlab.com/wayfireplugins/windecor) for typed layout, input regions, and decoration state.
 - Study [Firedecor](https://github.com/mntmn/Firedecor) and [Cosmodecor](https://github.com/CosmicFusion/cosmodecor) for scene nodes, geometry, vector rendering, and caching.
-- Reimplement useful ideas within Vecdecor's retained Pixdecor history.
+- Reimplement useful ideas within Vectorator's retained Pixdecor history.
 - Do not copy code, assets, metadata, or documentation from Firedecor or Cosmodecor because neither project has clear retained licence provenance.

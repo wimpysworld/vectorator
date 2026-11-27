@@ -1,5 +1,5 @@
 {
-  description = "Development shell for vecdecor";
+  description = "Development shell for vectorator";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/c4412d5c82d19c01fe28bec717056ec54bcc92a4";
 
