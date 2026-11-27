@@ -18,10 +18,11 @@
 
 ## Releasing
 
-- Run the `Release` workflow manually with `workflow_dispatch` to verify `.deb`, `.rpm`, Arch, and Nix builds before tagging.
-- For a release that includes Wayfire 0.10 packages, tag `wayfire-0.10` as `v0.10.N` and push `v0.10.N` before pushing `v0.11.N` on `main`.
-- Never publish a GitHub Release for a `v0.10.N` tag. Only `v0.11.*` tags trigger `.github/workflows/release.yml`, which builds `0.10.N` `.deb` and `.rpm` packages when the matching `v0.10.N` tag exists on `origin`.
-- Omit `v0.10.N` for `main`-only patches so Haberdasher keeps the prior `0.10.x` APT and RPM packages while updating Arch and Nix.
+- Run the `Release` workflow manually with `workflow_dispatch` on `wayfire-0.10` (`.deb`, `.rpm`, Nix) or `main` (Arch, Nix) to verify builds before tagging.
+- Tag `wayfire-0.10` as `v0.10.N` to publish a `v0.10.N` GitHub Release with Ubuntu 26.04 `.deb` packages, Fedora 44 `.rpm` packages, checksums, and a Cosign bundle.
+- Tag `main` as `v0.11.N` to publish a `v0.11.N` GitHub Release with the Arch `.pkg.tar.zst` package, checksums, and a Cosign bundle. That run also moves the `latest` tag for Nix.
+- To publish both lines through Haberdasher, push `v0.10.N` and run `just publish` in Haberdasher to ingest APT and RPM `0.10.N`. Then push `v0.11.N` and run `just publish` to ingest Arch and Nix `0.11.N` and keep APT and RPM `0.10.N`.
+- Omit `v0.10.N` for `main`-only patches so Haberdasher keeps the prior `0.10.x` APT and RPM packages and updates Arch and Nix.
 - Use numeric patch tags only (`v0.10.N` and `v0.11.N`), with no pre-release suffix.
 
 ## Prior art
