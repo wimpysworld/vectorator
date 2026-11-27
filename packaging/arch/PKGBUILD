@@ -9,7 +9,7 @@ arch=('x86_64')
 url='https://vectorator.wimpys.world'
 license=('MIT')
 depends=('wayfire>=0.11.0' 'wayfire<0.12.0' 'cairo' 'librsvg')
-makedepends=('meson' 'ninja' 'glm' 'gettext')
+makedepends=('meson' 'ninja' 'cmake' 'glm' 'gettext')
 options=('!debug')
 
 build() {

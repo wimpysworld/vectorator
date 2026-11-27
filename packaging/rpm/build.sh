@@ -27,6 +27,7 @@ dnf install -y \
     wayfire-devel \
     cairo-devel \
     librsvg2-devel \
+    glm-devel \
     libdrm-devel \
     mesa-libGL-devel \
     libxkbcommon-devel \

@@ -22,6 +22,7 @@ BuildRequires:  wayfire-devel >= 0.10.0
 BuildRequires:  wayfire-devel < 0.11.0
 BuildRequires:  cairo-devel
 BuildRequires:  librsvg2-devel
+BuildRequires:  glm-devel
 BuildRequires:  libdrm-devel
 BuildRequires:  mesa-libGL-devel
 BuildRequires:  libxkbcommon-devel
