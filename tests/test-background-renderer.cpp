@@ -8,7 +8,7 @@
 
 namespace
 {
-using namespace wf::pixdecor;
+using namespace wf::vectorator;
 using namespace test_cairo;
 
 void require(bool condition, const std::string& message)

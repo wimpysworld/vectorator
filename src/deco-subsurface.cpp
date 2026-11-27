@@ -34,7 +34,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 wf::option_wrapper_t<bool> titlebar_opt{"vectorator/titlebar"};
 wf::option_wrapper_t<bool> enable_shade{"vectorator/enable_shade"};
@@ -124,8 +124,8 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
     } title_texture;
 
   public:
-    pixdecor_theme_t theme;
-    pixdecor_layout_t layout;
+    vectorator_theme_t theme;
+    vectorator_layout_t layout;
     layout_input_adapter_t input_adapter;
     wf::region_t cached_region;
 
@@ -404,17 +404,17 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
         }
     }
 
-    std::shared_ptr<pixdecor_shade> ensure_transformer(wayfire_view view, int titlebar_height)
+    std::shared_ptr<vectorator_shade> ensure_transformer(wayfire_view view, int titlebar_height)
     {
         auto tmgr = view->get_transformed_node();
-        if (auto tr = tmgr->get_transformer<pixdecor_shade>(shade_transformer_name))
+        if (auto tr = tmgr->get_transformer<vectorator_shade>(shade_transformer_name))
         {
             return tr;
         }
 
-        auto node = std::make_shared<pixdecor_shade>(view, titlebar_height);
+        auto node = std::make_shared<vectorator_shade>(view, titlebar_height);
         tmgr->add_transformer(node, wf::TRANSFORMER_2D, shade_transformer_name);
-        auto tr = tmgr->get_transformer<pixdecor_shade>(shade_transformer_name);
+        auto tr = tmgr->get_transformer<vectorator_shade>(shade_transformer_name);
 
         return tr;
     }
@@ -426,7 +426,7 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
             return;
         }
 
-        auto tr = view->get_transformed_node()->get_transformer<pixdecor_shade>(
+        auto tr = view->get_transformed_node()->get_transformer<vectorator_shade>(
             shade_transformer_name);
         const shade_control_actions_t actions{
             [&] () { tr = ensure_transformer(view, titlebar_height); },
@@ -440,7 +440,7 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
             actions);
     }
 
-    void handle_action(pixdecor_layout_t::action_response_t action)
+    void handle_action(vectorator_layout_t::action_response_t action)
     {
         if (auto view = _view.lock())
         {
@@ -555,7 +555,7 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
             }
 
             if (auto tr =
-                    view->get_transformed_node()->get_transformer<pixdecor_shade>(
+                    view->get_transformed_node()->get_transformer<vectorator_shade>(
                         shade_transformer_name))
             {
                 tr->set_titlebar_height(current_titlebar);
@@ -656,7 +656,7 @@ wf::decoration_margins_t simple_decorator_t::get_margins(const wf::toplevel_stat
 
     double shade_progress = 0.0;
     if (auto tr =
-            view->get_transformed_node()->get_transformer<pixdecor_shade>(
+            view->get_transformed_node()->get_transformer<vectorator_shade>(
                 shade_transformer_name))
     {
         tr->set_titlebar_height(titlebar);

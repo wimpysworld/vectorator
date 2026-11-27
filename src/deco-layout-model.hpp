@@ -10,7 +10,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 struct button_layout_t
 {

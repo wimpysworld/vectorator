@@ -17,8 +17,8 @@
 
 namespace
 {
-using namespace wf::pixdecor;
-using namespace wf::pixdecor::geometry;
+using namespace wf::vectorator;
+using namespace wf::vectorator::geometry;
 using namespace test_cairo;
 
 constexpr std::array<button_asset_t, 4> ASSETS = {

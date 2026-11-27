@@ -19,21 +19,21 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 /**
  * A  class which manages the outlook of decorations. It is responsible for determining the background colors,
  * sizes, etc.
  */
-class pixdecor_theme_t
+class vectorator_theme_t
 {
   public:
     wf::option_wrapper_t<int> rounded_corner_radius{"vectorator/rounded_corner_radius"};
     wf::option_wrapper_t<bool> maximized_borders{"vectorator/maximized_borders"};
     wf::option_wrapper_t<int> title_text_align{"vectorator/title_text_align"};
     /** Create a new theme with the default parameters */
-    pixdecor_theme_t(button_renderer_t& button_renderer, const std::uint64_t& generation);
-    ~pixdecor_theme_t();
+    vectorator_theme_t(button_renderer_t& button_renderer, const std::uint64_t& generation);
+    ~vectorator_theme_t();
 
     /** @return The height of the system font in pixels */
     static int get_font_height_px();

@@ -9,8 +9,8 @@
 #include <vector>
 #include <wayfire/config/option-wrapper.hpp>
 
-namespace pixdecor = wf::pixdecor;
-namespace geometry = wf::pixdecor::geometry;
+namespace vectorator = wf::vectorator;
+namespace geometry   = wf::vectorator::geometry;
 
 namespace
 {
@@ -30,25 +30,25 @@ void expect_close(double actual, double expected, const std::string& message)
     expect(std::abs(actual - expected) < 0.000001, message);
 }
 
-geometry::button_kind_t expected_kind(pixdecor::button_type_t type)
+geometry::button_kind_t expected_kind(vectorator::button_type_t type)
 {
     switch (type)
     {
-      case pixdecor::BUTTON_CLOSE:
+      case vectorator::BUTTON_CLOSE:
         return geometry::button_kind_t::close;
 
-      case pixdecor::BUTTON_TOGGLE_MAXIMIZE:
+      case vectorator::BUTTON_TOGGLE_MAXIMIZE:
         return geometry::button_kind_t::maximize;
 
-      case pixdecor::BUTTON_MINIMIZE:
+      case vectorator::BUTTON_MINIMIZE:
         return geometry::button_kind_t::minimize;
     }
 
     return geometry::button_kind_t::close;
 }
 
-void expect_plan_states(const pixdecor::button_render_plan_t& plan,
-    pixdecor::button_type_t type, bool active, bool maximized,
+void expect_plan_states(const vectorator::button_render_plan_t& plan,
+    vectorator::button_type_t type, bool active, bool maximized,
     geometry::interaction_state_t normal_interaction)
 {
     const geometry::button_state_t expected_normal = {
@@ -69,13 +69,13 @@ void expect_plan_states(const pixdecor::button_render_plan_t& plan,
 
 void test_complete_state_selection()
 {
-    const std::array<pixdecor::button_type_t, 3> types = {
-        pixdecor::BUTTON_CLOSE,
-        pixdecor::BUTTON_TOGGLE_MAXIMIZE,
-        pixdecor::BUTTON_MINIMIZE,
+    const std::array<vectorator::button_type_t, 3> types = {
+        vectorator::BUTTON_CLOSE,
+        vectorator::BUTTON_TOGGLE_MAXIMIZE,
+        vectorator::BUTTON_MINIMIZE,
     };
 
-    pixdecor::button_state_model_t model;
+    vectorator::button_state_model_t model;
     for (const auto type : types)
     {
         for (const bool active : {false, true})
@@ -110,9 +110,9 @@ void test_complete_state_selection()
 
 void test_input_transitions()
 {
-    pixdecor::button_state_model_t model;
+    vectorator::button_state_model_t model;
     int redraw_count = 0;
-    auto apply = [&] (const pixdecor::button_transition_t& transition)
+    auto apply = [&] (const vectorator::button_transition_t& transition)
     {
         redraw_count += transition.needs_redraw ? 1 : 0;
     };
@@ -127,7 +127,7 @@ void test_input_transitions()
     transition = model.set_pressed(true);
     apply(transition);
     expect(transition.animate &&
-        model.render_plan(pixdecor::BUTTON_CLOSE, false, false, 1.0, false)
+        model.render_plan(vectorator::BUTTON_CLOSE, false, false, 1.0, false)
             .normal_texture_state.interaction == geometry::interaction_state_t::pressed,
         "set_pressed starts the pressed transition");
     expect_close(transition.target_normal_alpha, 1.0,
@@ -136,7 +136,7 @@ void test_input_transitions()
     transition = model.set_hover(false);
     apply(transition);
     expect(!transition.animate &&
-        model.render_plan(pixdecor::BUTTON_CLOSE, false, false, 1.0, false)
+        model.render_plan(vectorator::BUTTON_CLOSE, false, false, 1.0, false)
             .normal_texture_state.interaction == geometry::interaction_state_t::pressed,
         "leaving a pressed button keeps the pressed transition");
     expect_close(transition.target_normal_alpha, 1.0,
@@ -145,7 +145,7 @@ void test_input_transitions()
     transition = model.set_pressed(false);
     apply(transition);
     expect(transition.animate &&
-        model.render_plan(pixdecor::BUTTON_CLOSE, false, false, 1.0, false)
+        model.render_plan(vectorator::BUTTON_CLOSE, false, false, 1.0, false)
             .normal_texture_state.interaction == geometry::interaction_state_t::normal,
         "release outside hover returns to normal");
     expect_close(transition.target_normal_alpha, 1.0,
@@ -156,7 +156,7 @@ void test_input_transitions()
     transition = model.set_pressed(false);
     apply(transition);
     expect(transition.animate &&
-        model.render_plan(pixdecor::BUTTON_CLOSE, false, false, 0.0, false)
+        model.render_plan(vectorator::BUTTON_CLOSE, false, false, 0.0, false)
             .normal_texture_state.interaction == geometry::interaction_state_t::normal,
         "release inside hover returns to hover");
     expect_close(transition.target_normal_alpha, 0.0,
@@ -170,18 +170,18 @@ struct texture_probe_t
     bool normal_available = true;
     bool hover_available  = true;
     int redraw_count = 0;
-    std::vector<pixdecor::button_texture_slot_t> slots;
+    std::vector<vectorator::button_texture_slot_t> slots;
     std::vector<geometry::button_state_t> states;
 
-    bool execute(pixdecor::button_render_plan_t& plan)
+    bool execute(vectorator::button_render_plan_t& plan)
     {
-        return pixdecor::request_button_textures(plan,
-            [&] (pixdecor::button_texture_slot_t slot,
+        return vectorator::request_button_textures(plan,
+            [&] (vectorator::button_texture_slot_t slot,
                  const geometry::button_state_t& state)
         {
             slots.push_back(slot);
             states.push_back(state);
-            return slot == pixdecor::button_texture_slot_t::normal ?
+            return slot == vectorator::button_texture_slot_t::normal ?
                    normal_available : hover_available;
         }, [&]
         {
@@ -192,10 +192,10 @@ struct texture_probe_t
 
 void test_deterministic_progress_and_redraws()
 {
-    pixdecor::button_state_model_t zero_duration_model;
+    vectorator::button_state_model_t zero_duration_model;
     const int zero_duration_ms = 0;
     const auto zero_transition = zero_duration_model.set_hover(true);
-    auto zero_plan = zero_duration_model.render_plan(pixdecor::BUTTON_CLOSE, true, false,
+    auto zero_plan = zero_duration_model.render_plan(vectorator::BUTTON_CLOSE, true, false,
         zero_transition.target_normal_alpha, zero_duration_ms > 0);
     texture_probe_t zero_probe;
     expect(zero_probe.execute(zero_plan),
@@ -207,7 +207,7 @@ void test_deterministic_progress_and_redraws()
     expect(zero_probe.redraw_count == 0,
         "a completed zero-duration transition needs no frame redraw");
 
-    pixdecor::button_state_model_t timed_model;
+    vectorator::button_state_model_t timed_model;
     timed_model.set_hover(true);
     const int duration_ms = 500;
     struct sample_t
@@ -224,15 +224,15 @@ void test_deterministic_progress_and_redraws()
     texture_probe_t timed_probe;
     for (const auto& sample : samples)
     {
-        auto plan = timed_model.render_plan(pixdecor::BUTTON_TOGGLE_MAXIMIZE,
+        auto plan = timed_model.render_plan(vectorator::BUTTON_TOGGLE_MAXIMIZE,
             false, true, sample.normal_alpha, sample.elapsed_ms < duration_ms);
         const std::size_t first_request = timed_probe.states.size();
         expect(timed_probe.execute(plan),
             "a timed render requests both available textures");
         expect(timed_probe.states.size() == first_request + 2,
             "each frame makes exactly two texture requests");
-        expect(timed_probe.slots[first_request] == pixdecor::button_texture_slot_t::normal &&
-            timed_probe.slots[first_request + 1] == pixdecor::button_texture_slot_t::hover,
+        expect(timed_probe.slots[first_request] == vectorator::button_texture_slot_t::normal &&
+            timed_probe.slots[first_request + 1] == vectorator::button_texture_slot_t::hover,
             "each frame requests the normal texture before the hover texture");
         expect(timed_probe.states[first_request] == plan.normal_texture_state &&
             timed_probe.states[first_request + 1] == plan.hover_texture_state,
@@ -249,11 +249,11 @@ void test_deterministic_progress_and_redraws()
 
 void test_missing_textures_request_redraw()
 {
-    pixdecor::button_state_model_t model;
+    vectorator::button_state_model_t model;
 
     texture_probe_t normal_missing;
     normal_missing.normal_available = false;
-    auto plan = model.render_plan(pixdecor::BUTTON_MINIMIZE, true, false, 1.0, false);
+    auto plan = model.render_plan(vectorator::BUTTON_MINIMIZE, true, false, 1.0, false);
     expect(!normal_missing.execute(plan),
         "a missing normal texture prevents rendering");
     expect(normal_missing.states.size() == 2 && normal_missing.redraw_count == 1,
@@ -261,7 +261,7 @@ void test_missing_textures_request_redraw()
 
     texture_probe_t hover_missing;
     hover_missing.hover_available = false;
-    plan = model.render_plan(pixdecor::BUTTON_MINIMIZE, true, false, 1.0, false);
+    plan = model.render_plan(vectorator::BUTTON_MINIMIZE, true, false, 1.0, false);
     expect(!hover_missing.execute(plan),
         "a missing hover texture prevents rendering");
     expect(hover_missing.states.size() == 2 && hover_missing.redraw_count == 1,
@@ -270,34 +270,34 @@ void test_missing_textures_request_redraw()
     texture_probe_t both_missing;
     both_missing.normal_available = false;
     both_missing.hover_available  = false;
-    plan = model.render_plan(pixdecor::BUTTON_MINIMIZE, true, false, 1.0, true);
+    plan = model.render_plan(vectorator::BUTTON_MINIMIZE, true, false, 1.0, true);
     expect(!both_missing.execute(plan),
         "two missing textures prevent rendering");
     expect(both_missing.states.size() == 2 && both_missing.redraw_count == 1,
         "animation and two cache misses coalesce into one idle redraw");
 }
 
-struct button_backend_probe_t : public pixdecor::button_render_backend_t
+struct button_backend_probe_t : public vectorator::button_render_backend_t
 {
     bool normal_available = true;
     bool hover_available  = true;
-    std::vector<pixdecor::button_texture_slot_t> requested_slots;
+    std::vector<vectorator::button_texture_slot_t> requested_slots;
     std::vector<geometry::button_state_t> requested_states;
     std::vector<geometry::logical_size_t> requested_sizes;
-    std::vector<std::pair<pixdecor::button_texture_slot_t, double>> draws;
+    std::vector<std::pair<vectorator::button_texture_slot_t, double>> draws;
 
-    bool request_texture(pixdecor::button_texture_slot_t slot,
+    bool request_texture(vectorator::button_texture_slot_t slot,
         const geometry::button_state_t& state,
         geometry::logical_size_t logical_size) override
     {
         requested_slots.push_back(slot);
         requested_states.push_back(state);
         requested_sizes.push_back(logical_size);
-        return slot == pixdecor::button_texture_slot_t::normal ?
+        return slot == vectorator::button_texture_slot_t::normal ?
                normal_available : hover_available;
     }
 
-    void draw_texture(pixdecor::button_texture_slot_t slot, double alpha) override
+    void draw_texture(vectorator::button_texture_slot_t slot, double alpha) override
     {
         draws.emplace_back(slot, alpha);
     }
@@ -311,7 +311,7 @@ struct button_backend_probe_t : public pixdecor::button_render_backend_t
     }
 };
 
-class fake_button_animation_t : public pixdecor::button_animation_backend_t
+class fake_button_animation_t : public vectorator::button_animation_backend_t
 {
   public:
     bool complete_immediately = true;
@@ -342,11 +342,11 @@ class fake_button_animation_t : public pixdecor::button_animation_backend_t
     }
 };
 
-pixdecor::button_t make_button(int duration_ms, int& redraw_count,
+vectorator::button_t make_button(int duration_ms, int& redraw_count,
     std::string& loaded_duration_name,
-    std::unique_ptr<pixdecor::button_animation_backend_t> animation = {})
+    std::unique_ptr<vectorator::button_animation_backend_t> animation = {})
 {
-    return pixdecor::button_t({
+    return vectorator::button_t({
             [duration_ms, &loaded_duration_name] (const std::string& option_name)
         {
             loaded_duration_name = option_name;
@@ -368,8 +368,8 @@ void expect_two_texture_requests(const button_backend_probe_t& backend,
     const std::string& message)
 {
     expect(backend.requested_slots.size() == 2 &&
-        backend.requested_slots[0] == pixdecor::button_texture_slot_t::normal &&
-        backend.requested_slots[1] == pixdecor::button_texture_slot_t::hover,
+        backend.requested_slots[0] == vectorator::button_texture_slot_t::normal &&
+        backend.requested_slots[1] == vectorator::button_texture_slot_t::hover,
         message);
 }
 
@@ -377,14 +377,14 @@ void expect_two_draws(const button_backend_probe_t& backend,
     const std::string& message)
 {
     expect(backend.draws.size() == 2 &&
-        backend.draws[0].first == pixdecor::button_texture_slot_t::normal &&
-        backend.draws[1].first == pixdecor::button_texture_slot_t::hover,
+        backend.draws[0].first == vectorator::button_texture_slot_t::normal &&
+        backend.draws[1].first == vectorator::button_texture_slot_t::hover,
         message);
 }
 
 void test_production_button_animation_wiring()
 {
-    expect(pixdecor::button_animation_t::duration_option_name() ==
+    expect(vectorator::button_animation_t::duration_option_name() ==
         "vectorator/button_hover_duration",
         "the production animation wrapper loads button_hover_duration");
 
@@ -393,7 +393,7 @@ void test_production_button_animation_wiring()
     auto button = make_button(1, redraw_count, loaded_duration_name);
     expect(loaded_duration_name == "vectorator/button_hover_duration",
         "the production animation wrapper loads button_hover_duration");
-    const auto bounds = button.set_button_type(pixdecor::BUTTON_TOGGLE_MAXIMIZE);
+    const auto bounds = button.set_button_type(vectorator::BUTTON_TOGGLE_MAXIMIZE);
     expect(bounds == geometry::logical_bounds_t{2, 3, 18, 20} && redraw_count == 1,
         "set_button_type uses the injected bounds and requests a redraw");
 
@@ -409,33 +409,33 @@ void test_production_button_animation_wiring()
 
 void test_button_hover_easing()
 {
-    expect_close(pixdecor::button_hover_easing(0.0), 0.0,
+    expect_close(vectorator::button_hover_easing(0.0), 0.0,
         "the hover easing starts at zero");
-    expect_close(pixdecor::button_hover_easing(1.0), 1.0,
+    expect_close(vectorator::button_hover_easing(1.0), 1.0,
         "the hover easing ends at one");
-    expect_close(pixdecor::button_hover_easing(-0.5), 0.0,
+    expect_close(vectorator::button_hover_easing(-0.5), 0.0,
         "the hover easing clamps progress below zero");
-    expect_close(pixdecor::button_hover_easing(1.5), 1.0,
+    expect_close(vectorator::button_hover_easing(1.5), 1.0,
         "the hover easing clamps progress above one");
-    expect(pixdecor::button_hover_easing(0.5) > 0.75,
+    expect(vectorator::button_hover_easing(0.5) > 0.75,
         "the hover easing is an ease-out curve");
 
     double previous = 0.0;
     bool monotonic  = true;
     for (int step = 1; step <= 100; ++step)
     {
-        const double value = pixdecor::button_hover_easing(step / 100.0);
+        const double value = vectorator::button_hover_easing(step / 100.0);
         monotonic = monotonic && (value >= previous);
         previous  = value;
     }
 
     expect(monotonic, "the hover easing is monotonic");
 
-    expect_close(pixdecor::button_hover_easing(0.001), 0.0047384424,
+    expect_close(vectorator::button_hover_easing(0.001), 0.0047384424,
         "the hover easing is accurate at progress 0.001");
-    expect_close(pixdecor::button_hover_easing(0.0001), 0.0004915028,
+    expect_close(vectorator::button_hover_easing(0.0001), 0.0004915028,
         "the hover easing is accurate at progress 0.0001");
-    expect_close(pixdecor::button_hover_easing(0.000001), 0.0000049914,
+    expect_close(vectorator::button_hover_easing(0.000001), 0.0000049914,
         "the hover easing is accurate at progress 0.000001");
 }
 
@@ -445,7 +445,7 @@ void test_button_adapter_state_and_render()
     std::string loaded_duration_name;
     auto button = make_button(1, redraw_count, loaded_duration_name,
         std::make_unique<fake_button_animation_t>());
-    const auto bounds = button.set_button_type(pixdecor::BUTTON_TOGGLE_MAXIMIZE);
+    const auto bounds = button.set_button_type(vectorator::BUTTON_TOGGLE_MAXIMIZE);
     expect(bounds == geometry::logical_bounds_t{2, 3, 18, 20} && redraw_count == 1,
         "set_button_type uses the injected bounds and requests a redraw");
 
@@ -510,7 +510,7 @@ void test_button_adapter_animation_redraws()
     animation->complete_immediately = false;
     auto *animation_probe = animation.get();
     auto button = make_button(10000, redraw_count, loaded_duration_name, std::move(animation));
-    button.set_button_type(pixdecor::BUTTON_CLOSE);
+    button.set_button_type(vectorator::BUTTON_CLOSE);
     button.set_hover(true);
     animation_probe->current_value = 0.5;
     animation_probe->running_value = true;

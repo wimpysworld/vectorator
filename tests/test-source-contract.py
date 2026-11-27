@@ -269,7 +269,7 @@ class SourceContractTest(unittest.TestCase):
     def test_csd_shade_height_uses_base_geometry_and_live_updates(self):
         source = self.sources[SOURCE_ROOT / "decoration.cpp"]
         self.assertIn(
-            "pixdecor_theme_t::get_base_title_height()",
+            "vectorator_theme_t::get_base_title_height()",
             source,
             "CSD Shade must use the resolved base title height",
         )

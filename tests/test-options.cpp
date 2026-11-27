@@ -31,7 +31,7 @@ int main()
     fake_option_t title_height;
     int recreation_count = 0;
 
-    wf::pixdecor::register_size_option_callbacks(button_size, title_height, [&]
+    wf::vectorator::register_size_option_callbacks(button_size, title_height, [&]
     {
         ++recreation_count;
     });
@@ -62,12 +62,12 @@ int main()
     int svg_reload_count = 0;
     int reloaded_source  = -1;
 
-    wf::pixdecor::register_button_colour_option_callbacks(
+    wf::vectorator::register_button_colour_option_callbacks(
         active, inactive, hover, pressed, [&]
     {
         ++colour_invalidation_count;
     });
-    wf::pixdecor::register_button_svg_option_callbacks(
+    wf::vectorator::register_button_svg_option_callbacks(
         minimize, maximize, restore, close, [&] (int source)
     {
         ++svg_reload_count;

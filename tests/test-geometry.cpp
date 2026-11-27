@@ -6,7 +6,7 @@
 #include <limits>
 #include <string>
 
-namespace geometry = wf::pixdecor::geometry;
+namespace geometry = wf::vectorator::geometry;
 
 namespace
 {

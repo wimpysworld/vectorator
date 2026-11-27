@@ -28,7 +28,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 int handle_theme_updated(int fd, uint32_t mask, void *data)
 {
@@ -50,7 +50,7 @@ int handle_theme_updated(int fd, uint32_t mask, void *data)
     return 0;
 }
 
-class wayfire_pixdecor : public wf::plugin_interface_t
+class wayfire_vectorator : public wf::plugin_interface_t
 {
     button_renderer_t button_renderer;
     std::uint64_t theme_generation  = 1;
@@ -87,7 +87,7 @@ class wayfire_pixdecor : public wf::plugin_interface_t
     wf::view_matcher_t always_decorate{"vectorator/always_decorate"};
     wf::option_wrapper_t<wf::keybinding_t> shade_modifier{"vectorator/shade_modifier"};
     wf::option_wrapper_t<bool> enable_shade{"vectorator/enable_shade"};
-    wf::ipc_activator_t pixdecor_toggle_shade{"vectorator/shade_toggle"};
+    wf::ipc_activator_t vectorator_toggle_shade{"vectorator/shade_toggle"};
     wf::wl_idle_call idle_update_views;
     int inotify_fd;
     int wd_cfg_file;
@@ -202,17 +202,17 @@ class wayfire_pixdecor : public wf::plugin_interface_t
         }
     }
 
-    std::shared_ptr<pixdecor_shade> ensure_transformer(wayfire_view view, int titlebar_height)
+    std::shared_ptr<vectorator_shade> ensure_transformer(wayfire_view view, int titlebar_height)
     {
         auto tmgr = view->get_transformed_node();
-        if (auto tr = tmgr->get_transformer<pixdecor_shade>(shade_transformer_name))
+        if (auto tr = tmgr->get_transformer<vectorator_shade>(shade_transformer_name))
         {
             return tr;
         }
 
-        auto node = std::make_shared<pixdecor_shade>(view, titlebar_height);
+        auto node = std::make_shared<vectorator_shade>(view, titlebar_height);
         tmgr->add_transformer(node, wf::TRANSFORMER_2D, shade_transformer_name);
-        auto tr = tmgr->get_transformer<pixdecor_shade>(shade_transformer_name);
+        auto tr = tmgr->get_transformer<vectorator_shade>(shade_transformer_name);
 
         return tr;
     }
@@ -224,7 +224,7 @@ class wayfire_pixdecor : public wf::plugin_interface_t
             return;
         }
 
-        auto tr = view->get_transformed_node()->get_transformer<pixdecor_shade>(
+        auto tr = view->get_transformed_node()->get_transformer<vectorator_shade>(
             shade_transformer_name);
         const shade_control_actions_t actions{
             [&] () { tr = ensure_transformer(view, titlebar_height); },
@@ -241,12 +241,12 @@ class wayfire_pixdecor : public wf::plugin_interface_t
     int get_shade_titlebar_height(wayfire_toplevel_view toplevel)
     {
         auto deco = toplevel->toplevel()->get_data<simple_decorator_t>();
-        return deco ? deco->get_titlebar_height() : pixdecor_theme_t::get_base_title_height();
+        return deco ? deco->get_titlebar_height() : vectorator_theme_t::get_base_title_height();
     }
 
     void update_csd_shade_titlebar_heights()
     {
-        const int titlebar_height = pixdecor_theme_t::get_base_title_height();
+        const int titlebar_height = vectorator_theme_t::get_base_title_height();
         for (auto& view : wf::get_core().get_all_views())
         {
             auto toplevel = toplevel_cast(view);
@@ -256,7 +256,7 @@ class wayfire_pixdecor : public wf::plugin_interface_t
             }
 
             if (auto tr =
-                    view->get_transformed_node()->get_transformer<pixdecor_shade>(
+                    view->get_transformed_node()->get_transformer<vectorator_shade>(
                         shade_transformer_name))
             {
                 tr->set_titlebar_height(titlebar_height);
@@ -280,7 +280,7 @@ class wayfire_pixdecor : public wf::plugin_interface_t
             wf::get_core().bindings->add_axis(shade_modifier, &shade_axis_cb);
         }
 
-        pixdecor_toggle_shade.set_handler([=] (wf::output_t *output, wayfire_view view)
+        vectorator_toggle_shade.set_handler([=] (wf::output_t *output, wayfire_view view)
         {
             if (!bool(enable_shade))
             {
@@ -291,7 +291,7 @@ class wayfire_pixdecor : public wf::plugin_interface_t
             {
                 bool direction = true;
                 if (auto tr =
-                        view->get_transformed_node()->get_transformer<pixdecor_shade>(
+                        view->get_transformed_node()->get_transformer<vectorator_shade>(
                             shade_transformer_name))
                 {
                     direction = !tr->get_direction();
@@ -696,4 +696,4 @@ class wayfire_pixdecor : public wf::plugin_interface_t
 }
 }
 
-DECLARE_WAYFIRE_PLUGIN(wf::pixdecor::wayfire_pixdecor);
+DECLARE_WAYFIRE_PLUGIN(wf::vectorator::wayfire_vectorator);

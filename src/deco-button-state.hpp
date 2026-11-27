@@ -17,7 +17,7 @@ class option_t;
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 enum button_type_t
 {

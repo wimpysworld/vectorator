@@ -5,13 +5,13 @@
 #include <iostream>
 #include <string>
 
-namespace pixdecor = wf::pixdecor;
+namespace vectorator = wf::vectorator;
 
 namespace
 {
 int failures = 0;
 
-class fake_animation_t : public pixdecor::shade_animation_backend_t
+class fake_animation_t : public vectorator::shade_animation_backend_t
 {
   public:
     bool running_value    = false;
@@ -70,31 +70,31 @@ void expect_close(double actual, double expected, const std::string& message)
 
 void test_control_gating()
 {
-    auto plan = pixdecor::shade_state_model_t::plan_control(false, true, true, false);
+    auto plan = vectorator::shade_state_model_t::plan_control(false, true, true, false);
     expect(!plan.ensure_transformer && !plan.animate,
         "disabled shade does not create or animate a transformer");
 
-    plan = pixdecor::shade_state_model_t::plan_control(false, false, true, true);
+    plan = vectorator::shade_state_model_t::plan_control(false, false, true, true);
     expect(!plan.ensure_transformer && !plan.animate,
         "disabled unshade does not animate an existing transformer");
 
-    plan = pixdecor::shade_state_model_t::plan_control(true, true, false, false);
+    plan = vectorator::shade_state_model_t::plan_control(true, true, false, false);
     expect(!plan.ensure_transformer && !plan.animate,
         "shade ignores an unmapped view");
 
-    plan = pixdecor::shade_state_model_t::plan_control(true, true, true, false);
+    plan = vectorator::shade_state_model_t::plan_control(true, true, true, false);
     expect(plan.ensure_transformer && plan.animate,
         "shade creates and animates a transformer for a mapped view");
 
-    plan = pixdecor::shade_state_model_t::plan_control(true, true, true, true);
+    plan = vectorator::shade_state_model_t::plan_control(true, true, true, true);
     expect(!plan.ensure_transformer && plan.animate,
         "shade reuses an existing transformer");
 
-    plan = pixdecor::shade_state_model_t::plan_control(true, false, true, false);
+    plan = vectorator::shade_state_model_t::plan_control(true, false, true, false);
     expect(!plan.ensure_transformer && !plan.animate,
         "unshade ignores a view without a shade transformer");
 
-    plan = pixdecor::shade_state_model_t::plan_control(true, false, true, true);
+    plan = vectorator::shade_state_model_t::plan_control(true, false, true, true);
     expect(!plan.ensure_transformer && plan.animate,
         "unshade animates an existing shade transformer");
 }
@@ -103,28 +103,28 @@ void test_production_control_gating()
 {
     int ensure_calls  = 0;
     int animate_calls = 0;
-    const pixdecor::shade_control_actions_t actions{
+    const vectorator::shade_control_actions_t actions{
         [&] () { ++ensure_calls; },
         [&] () { ++animate_calls; },
     };
 
-    pixdecor::apply_shade_control(false, true, true, false, actions);
-    pixdecor::apply_shade_control(true, true, false, false, actions);
+    vectorator::apply_shade_control(false, true, true, false, actions);
+    vectorator::apply_shade_control(true, true, false, false, actions);
     expect(ensure_calls == 0 && animate_calls == 0,
         "the production control adapter gates disabled and unmapped shade requests");
 
-    pixdecor::apply_shade_control(true, true, true, false, actions);
+    vectorator::apply_shade_control(true, true, true, false, actions);
     expect(ensure_calls == 1 && animate_calls == 1,
         "the production control adapter creates and animates the shade transformer");
 
-    pixdecor::apply_shade_control(true, false, true, true, actions);
+    vectorator::apply_shade_control(true, false, true, true, actions);
     expect(ensure_calls == 1 && animate_calls == 2,
         "the production control adapter animates an existing unshade transformer");
 }
 
 void test_direction_and_reversal()
 {
-    pixdecor::shade_state_model_t model;
+    vectorator::shade_state_model_t model;
     auto transition = model.request(true, false, true);
     expect(transition.start && !transition.reverse && model.direction(),
         "shade starts a forward stopped transition");
@@ -150,7 +150,7 @@ void test_direction_and_reversal()
 
 void test_progress_duration_and_redraw()
 {
-    pixdecor::shade_state_model_t zero_duration_model;
+    vectorator::shade_state_model_t zero_duration_model;
     zero_duration_model.request(true, false, true);
     const int zero_duration_ms = 0;
     const auto zero_frame = zero_duration_model.frame(1.0, zero_duration_ms > 0);
@@ -160,7 +160,7 @@ void test_progress_duration_and_redraw()
         !zero_frame.remove_transformer,
         "a completed zero-duration shade stops frame damage and keeps the transformer");
 
-    pixdecor::shade_state_model_t timed_model;
+    vectorator::shade_state_model_t timed_model;
     timed_model.request(true, false, true);
     const int duration_ms = 500;
     struct sample_t
@@ -217,8 +217,8 @@ void test_production_animation_and_frame_actions()
     int remove_frame_calls = 0;
     int damage_calls = 0;
     int remove_transformer_calls = 0;
-    pixdecor::shade_state_model_t state;
-    pixdecor::shade_production_adapter_t production(state, animation,
+    vectorator::shade_state_model_t state;
+    vectorator::shade_production_adapter_t production(state, animation,
         {
             [&] () { ++add_frame_calls; },
             [&] () { ++remove_frame_calls; },
@@ -226,14 +226,14 @@ void test_production_animation_and_frame_actions()
             [&] () { ++remove_transformer_calls; },
         });
 
-    pixdecor::pixdecor_shade::init_production_animation(production, true);
+    vectorator::vectorator_shade::init_production_animation(production, true);
     expect(animation.running_calls == 1 && animation.direction_calls == 1 &&
         animation.start_calls == 1 && animation.reverse_calls == 0,
         "the production adapter forwards shade direction and start to the animation");
     expect(add_frame_calls == 1 && production.direction(),
         "shade enables the production frame callback");
 
-    pixdecor::pixdecor_shade::init_production_animation(production, true);
+    vectorator::vectorator_shade::init_production_animation(production, true);
     expect(animation.running_calls == 1 && animation.start_calls == 1 &&
         add_frame_calls == 1,
         "a repeated shade request does not restart the production animation");
@@ -241,7 +241,7 @@ void test_production_animation_and_frame_actions()
     animation.progress_value = 0.4;
     animation.running_value  = true;
     const auto running_frame =
-        pixdecor::pixdecor_shade::run_production_frame(production);
+        vectorator::vectorator_shade::run_production_frame(production);
     expect(animation.progress_calls == 1 && animation.running_calls == 2,
         "the production frame reads progress and running state from the animation");
     expect_close(running_frame.progress, 0.4,
@@ -250,7 +250,7 @@ void test_production_animation_and_frame_actions()
         remove_transformer_calls == 0,
         "a running production frame damages the view and keeps the callback");
 
-    pixdecor::pixdecor_shade::init_production_animation(production, false);
+    vectorator::vectorator_shade::init_production_animation(production, false);
     expect(animation.reverse_calls == 1 && animation.start_calls == 1 &&
         !production.direction(),
         "the production adapter reverses a running shade animation");
@@ -258,7 +258,7 @@ void test_production_animation_and_frame_actions()
     animation.progress_value = 0.0;
     animation.running_value  = false;
     const auto completed_frame =
-        pixdecor::pixdecor_shade::run_production_frame(production);
+        vectorator::vectorator_shade::run_production_frame(production);
     expect_close(completed_frame.progress, 0.0,
         "the completed production frame forwards its endpoint");
     expect(damage_calls == 1 && remove_frame_calls == 1 &&
@@ -273,8 +273,8 @@ void test_completed_shade_height_refresh()
     int remove_frame_calls = 0;
     int damage_calls = 0;
     int remove_transformer_calls = 0;
-    pixdecor::shade_state_model_t state;
-    pixdecor::shade_production_adapter_t production(state, animation,
+    vectorator::shade_state_model_t state;
+    vectorator::shade_production_adapter_t production(state, animation,
         {
             [&] () { ++add_frame_calls; },
             [&] () { ++remove_frame_calls; },
@@ -295,7 +295,7 @@ void test_completed_shade_height_refresh()
     int refreshed_margin  = 0;
     const int view_height = 100;
     const int titlebar_height = 30;
-    production.frame([&] (const pixdecor::shade_frame_plan_t& frame)
+    production.frame([&] (const vectorator::shade_frame_plan_t& frame)
     {
         refreshed_margin = int((view_height - titlebar_height) * frame.progress);
     });
@@ -318,7 +318,7 @@ void test_shade_animation_duration_wiring()
         wf::animation::smoothing::linear,
         "linear",
     };
-    pixdecor::shade_animation_t animation(
+    vectorator::shade_animation_t animation(
         wf::create_option<wf::animation_description_t>(duration));
     animation.shade.set(0.0, 1.0);
     animation.start();

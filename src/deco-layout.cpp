@@ -15,7 +15,7 @@ extern "C"
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 namespace
 {
@@ -75,7 +75,7 @@ decoration_area_t::decoration_area_t(decoration_area_type_t type, wf::geometry_t
  */
 decoration_area_t::decoration_area_t(wf::geometry_t g,
     std::function<void(wlr_box)> damage_callback,
-    pixdecor_theme_t& theme)
+    vectorator_theme_t& theme)
 {
     this->type     = DECORATION_AREA_BUTTON;
     this->geometry = g;
@@ -101,29 +101,29 @@ decoration_area_type_t decoration_area_t::get_type() const
     return type;
 }
 
-pixdecor_layout_t::pixdecor_layout_t(pixdecor_theme_t& th,
+vectorator_layout_t::vectorator_layout_t(vectorator_theme_t& th,
     std::function<void(wlr_box)> callback) :
     theme(th),
     damage_callback(callback),
     input_model(click_timer)
 {}
 
-bool pixdecor_layout_t::wayfire_layout_timer_t::is_connected()
+bool vectorator_layout_t::wayfire_layout_timer_t::is_connected()
 {
     return timer.is_connected();
 }
 
-void pixdecor_layout_t::wayfire_layout_timer_t::set_timeout(std::uint32_t timeout_ms)
+void vectorator_layout_t::wayfire_layout_timer_t::set_timeout(std::uint32_t timeout_ms)
 {
     timer.set_timeout(timeout_ms, [] () {});
 }
 
-pixdecor_layout_t::~pixdecor_layout_t()
+vectorator_layout_t::~vectorator_layout_t()
 {
     this->layout_areas.clear();
 }
 
-void pixdecor_layout_t::create_buttons(const std::vector<button_type_t>& buttons,
+void vectorator_layout_t::create_buttons(const std::vector<button_type_t>& buttons,
     const geometry::button_group_positions_t& positions, bool reverse_order)
 {
     if (!positions.valid || (positions.buttons.size() != buttons.size()))
@@ -142,7 +142,7 @@ void pixdecor_layout_t::create_buttons(const std::vector<button_type_t>& buttons
 }
 
 /** Regenerate layout using the new size */
-void pixdecor_layout_t::resize(int width, int height)
+void vectorator_layout_t::resize(int width, int height)
 {
     wf::option_wrapper_t<bool> maximized_borders{"vectorator/maximized_borders"};
     wf::option_wrapper_t<int> left_button_spacing{"vectorator/left_button_spacing"};
@@ -275,7 +275,7 @@ void pixdecor_layout_t::resize(int width, int height)
 /**
  * @return The decoration areas which need to be rendered, in top to bottom order.
  */
-std::vector<nonstd::observer_ptr<decoration_area_t>> pixdecor_layout_t::get_renderable_areas()
+std::vector<nonstd::observer_ptr<decoration_area_t>> vectorator_layout_t::get_renderable_areas()
 {
     std::vector<nonstd::observer_ptr<decoration_area_t>> renderable;
     for (auto& area : layout_areas)
@@ -289,7 +289,7 @@ std::vector<nonstd::observer_ptr<decoration_area_t>> pixdecor_layout_t::get_rend
     return renderable;
 }
 
-wf::region_t pixdecor_layout_t::calculate_region() const
+wf::region_t vectorator_layout_t::calculate_region() const
 {
     wf::region_t r{};
     for (auto& area : layout_areas)
@@ -326,13 +326,13 @@ wf::region_t pixdecor_layout_t::calculate_region() const
     return r;
 }
 
-wf::region_t pixdecor_layout_t::limit_region(wf::region_t & region) const
+wf::region_t vectorator_layout_t::limit_region(wf::region_t & region) const
 {
     wf::region_t out = region & this->cached_titlebar;
     return out;
 }
 
-void pixdecor_layout_t::rebuild_input_targets()
+void vectorator_layout_t::rebuild_input_targets()
 {
     std::vector<layout_target_t> targets;
     auto add_target = [&] (std::size_t id, decoration_area_t& area, wf::geometry_t geometry)
@@ -407,7 +407,7 @@ void pixdecor_layout_t::rebuild_input_targets()
     input_model.set_targets(std::move(targets));
 }
 
-void pixdecor_layout_t::apply_button_update(const layout_button_update_t& update)
+void vectorator_layout_t::apply_button_update(const layout_button_update_t& update)
 {
     if (update.state.target_id >= layout_areas.size())
     {
@@ -432,7 +432,7 @@ void pixdecor_layout_t::apply_button_update(const layout_button_update_t& update
 }
 
 /** Handle motion event to (x, y) relative to the decoration */
-pixdecor_layout_t::action_response_t pixdecor_layout_t::handle_motion(
+vectorator_layout_t::action_response_t vectorator_layout_t::handle_motion(
     int x, int y)
 {
     this->current_input = {x, y};
@@ -445,13 +445,13 @@ pixdecor_layout_t::action_response_t pixdecor_layout_t::handle_motion(
  * @param pressed Whether the event is a press(true) or release(false) event.
  * @return The action which needs to be carried out in response to this event.
  * */
-pixdecor_layout_t::action_response_t pixdecor_layout_t::handle_press_event(
+vectorator_layout_t::action_response_t vectorator_layout_t::handle_press_event(
     bool pressed)
 {
     return pressed ? input_model.press() : input_model.release();
 }
 
-pixdecor_layout_t::action_response_t pixdecor_layout_t::handle_axis_event(
+vectorator_layout_t::action_response_t vectorator_layout_t::handle_axis_event(
     int delta)
 {
     return input_model.axis(delta);
@@ -461,7 +461,7 @@ pixdecor_layout_t::action_response_t pixdecor_layout_t::handle_axis_event(
  * Find the layout area at the given coordinates, if any
  * @return The layout area or null on failure
  */
-nonstd::observer_ptr<decoration_area_t> pixdecor_layout_t::find_area_at(
+nonstd::observer_ptr<decoration_area_t> vectorator_layout_t::find_area_at(
     wf::point_t point)
 {
     for (auto& area : this->layout_areas)
@@ -524,7 +524,7 @@ nonstd::observer_ptr<decoration_area_t> pixdecor_layout_t::find_area_at(
 }
 
 /** Calculate resize edges based on @current_input */
-uint32_t pixdecor_layout_t::calculate_resize_edges() const
+uint32_t vectorator_layout_t::calculate_resize_edges() const
 {
     uint32_t edges = 0;
     for (auto& area : layout_areas)
@@ -562,7 +562,7 @@ uint32_t pixdecor_layout_t::calculate_resize_edges() const
 }
 
 /** Update the cursor based on @current_input */
-void pixdecor_layout_t::update_cursor()
+void vectorator_layout_t::update_cursor()
 {
     uint32_t edges = calculate_resize_edges();
     auto area = find_area_at(this->current_input);
@@ -577,12 +577,12 @@ void pixdecor_layout_t::update_cursor()
     wf::get_core().set_cursor(cursor_name);
 }
 
-void pixdecor_layout_t::set_maximize(bool state)
+void vectorator_layout_t::set_maximize(bool state)
 {
     maximized = state;
 }
 
-pixdecor_layout_t::action_response_t pixdecor_layout_t::handle_focus_lost(
+vectorator_layout_t::action_response_t vectorator_layout_t::handle_focus_lost(
     bool clear_double_click)
 {
     return input_model.focus_lost(clear_double_click);

@@ -7,7 +7,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 void button_render_plan_t::set_texture_availability(bool normal_available, bool hover_available)
 {
