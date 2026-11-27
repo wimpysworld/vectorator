@@ -338,6 +338,28 @@ class SourceContractTest(unittest.TestCase):
             "live title height updates must request a margin and rendering refresh",
         )
 
+    def test_unmapped_views_skip_decoration_updates(self):
+        source = self.sources[SOURCE_ROOT / "decoration.cpp"]
+        match = re.search(
+            r"void update_view_decoration\(wayfire_view view\)\s*\{(.*?)\n    \}",
+            source,
+            re.DOTALL,
+        )
+        self.assertIsNotNone(match, "update_view_decoration is missing")
+        body = match.group(1)
+        guard_pos = body.find("!view->is_mapped()")
+        cast_pos = body.find("wf::toplevel_cast(view)")
+        self.assertNotEqual(
+            guard_pos,
+            -1,
+            "update_view_decoration must guard unmapped views",
+        )
+        self.assertLess(
+            guard_pos,
+            cast_pos,
+            "update_view_decoration must skip unmapped views before updating decorations",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
