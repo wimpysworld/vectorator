@@ -40,13 +40,16 @@
               pkg-config
               uncrustify
               wayfire
-            ];
+            ] ++ import ./nix/loader.nix { inherit pkgs; };
 
             WAYFIRE_UNCRUSTIFY_CONFIG = wayfireUncrustifyConfig;
 
-            shellHook = ''
-              export PKG_CONFIG_PATH="${wayfirePkgConfig}/lib/pkgconfig:''${PKG_CONFIG_PATH:-}"
-            '';
+            shellHook =
+              import ./nix/hooks.nix { inherit pkgs; }
+              + ''
+
+                export PKG_CONFIG_PATH="${wayfirePkgConfig}/lib/pkgconfig:''${PKG_CONFIG_PATH:-}"
+              '';
           };
         }
       );

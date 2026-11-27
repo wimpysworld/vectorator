@@ -1,8 +1,11 @@
+set allow-duplicate-recipes
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # List available recipes
 default:
     @just --list --unsorted
+
+import 'just/loader.just'
 
 # Evaluate the Nix flake
 eval:
