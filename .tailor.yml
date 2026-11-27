@@ -6,6 +6,7 @@ languages:
 
 repository:
   description: "A configurable decorator plugin for Wayfire 🔥"
+  homepage: "https://vectorator.wimpys.world"
   has_wiki: true
   has_discussions: false
   has_projects: false
