@@ -3,6 +3,7 @@ name: Release
 on:
   push:
     tags:
+      - "v0.10.*"
       - "v0.11.*"
   workflow_dispatch:
 
@@ -15,64 +16,76 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
-      main_ref: ${{ steps.resolve.outputs.main_ref }}
-      wf010_ref: ${{ steps.resolve.outputs.wf010_ref }}
-      main_version: ${{ steps.resolve.outputs.main_version }}
-      wf010_version: ${{ steps.resolve.outputs.wf010_version }}
-      build_wf010: ${{ steps.resolve.outputs.build_wf010 }}
+      line: ${{ steps.resolve.outputs.line }}
+      version: ${{ steps.resolve.outputs.version }}
+      build_deb: ${{ steps.resolve.outputs.build_deb }}
+      build_rpm: ${{ steps.resolve.outputs.build_rpm }}
+      build_arch: ${{ steps.resolve.outputs.build_arch }}
+      move_latest: ${{ steps.resolve.outputs.move_latest }}
       publish: ${{ steps.resolve.outputs.publish }}
     steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
       - name: Resolve release targets
         id: resolve
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
-          RELEASE_TAG: ${{ github.ref_name }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           if [[ "$EVENT_NAME" == "push" ]]; then
-            if [[ ! "$RELEASE_TAG" =~ ^v0\.11\.[0-9]+$ ]]; then
-              echo "ERROR: release tag '${RELEASE_TAG}' must match ^v0.11.[0-9]+$ (pre-releases are not supported)" >&2
+            if [[ "$REF_NAME" =~ ^v0\.10\.[0-9]+$ ]]; then
+              line="0.10"
+              version="${REF_NAME#v}"
+              build_deb="true"
+              build_rpm="true"
+              build_arch="false"
+              move_latest="false"
+              publish="true"
+            elif [[ "$REF_NAME" =~ ^v0\.11\.[0-9]+$ ]]; then
+              line="0.11"
+              version="${REF_NAME#v}"
+              build_deb="false"
+              build_rpm="false"
+              build_arch="true"
+              move_latest="true"
+              publish="true"
+            else
+              echo "ERROR: release tag '${REF_NAME}' must match ^v0.(10|11).[0-9]+$ (pre-releases are not supported)" >&2
               exit 1
             fi
-            main_version="${RELEASE_TAG#v}"
-            patch="${main_version#0.11.}"
-            wf010_tag="v0.10.${patch}"
-            wf010_version="0.10.${patch}"
-            rc=0
-            git ls-remote --exit-code --tags origin "refs/tags/${wf010_tag}" >/dev/null || rc=$?
-            if [[ "$rc" -eq 0 ]]; then
-              build_wf010="true"
-            elif [[ "$rc" -eq 2 ]]; then
-              build_wf010="false"
-            else
-              echo "ERROR: git ls-remote failed with exit code ${rc}" >&2
-              exit "$rc"
-            fi
-            main_ref="${RELEASE_TAG}"
-            wf010_ref="${wf010_tag}"
-            publish="true"
           elif [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            main_ref="main"
-            wf010_ref="wayfire-0.10"
-            main_version="0.11.0"
-            wf010_version="0.10.0"
-            build_wf010="true"
-            publish="false"
+            if [[ "$REF_NAME" == "wayfire-0.10" ]]; then
+              line="0.10"
+              version="0.10.0"
+              build_deb="true"
+              build_rpm="true"
+              build_arch="false"
+              move_latest="false"
+              publish="false"
+            elif [[ "$REF_NAME" == "main" ]]; then
+              line="0.11"
+              version="0.11.0"
+              build_deb="false"
+              build_rpm="false"
+              build_arch="true"
+              move_latest="false"
+              publish="false"
+            else
+              echo "ERROR: workflow_dispatch must run on 'wayfire-0.10' or 'main' (got '${REF_NAME}')" >&2
+              exit 1
+            fi
           else
             echo "ERROR: unsupported event '${EVENT_NAME}'" >&2
             exit 1
           fi
 
           {
-            printf 'main_ref=%s\n' "$main_ref"
-            printf 'wf010_ref=%s\n' "$wf010_ref"
-            printf 'main_version=%s\n' "$main_version"
-            printf 'wf010_version=%s\n' "$wf010_version"
-            printf 'build_wf010=%s\n' "$build_wf010"
+            printf 'line=%s\n' "$line"
+            printf 'version=%s\n' "$version"
+            printf 'build_deb=%s\n' "$build_deb"
+            printf 'build_rpm=%s\n' "$build_rpm"
+            printf 'build_arch=%s\n' "$build_arch"
+            printf 'move_latest=%s\n' "$move_latest"
             printf 'publish=%s\n' "$publish"
           } >> "$GITHUB_OUTPUT"
 
@@ -80,7 +93,7 @@ jobs:
     name: Build .deb (${{ matrix.arch }})
     needs:
       - resolve
-    if: needs.resolve.outputs.build_wf010 == 'true'
+    if: needs.resolve.outputs.build_deb == 'true'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     strategy:
@@ -92,15 +105,14 @@ jobs:
           - runner: ubuntu-24.04-arm
             arch: arm64
     steps:
-      - name: Check out wayfire-0.10 ref
+      - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.resolve.outputs.wf010_ref }}
           persist-credentials: false
 
       - name: Build .deb package
         env:
-          VERSION: ${{ needs.resolve.outputs.wf010_version }}
+          VERSION: ${{ needs.resolve.outputs.version }}
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           docker run --rm \
@@ -121,7 +133,7 @@ jobs:
     name: Build .rpm (${{ matrix.arch }})
     needs:
       - resolve
-    if: needs.resolve.outputs.build_wf010 == 'true'
+    if: needs.resolve.outputs.build_rpm == 'true'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     strategy:
@@ -133,15 +145,14 @@ jobs:
           - runner: ubuntu-24.04-arm
             arch: aarch64
     steps:
-      - name: Check out wayfire-0.10 ref
+      - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.resolve.outputs.wf010_ref }}
           persist-credentials: false
 
       - name: Build .rpm package
         env:
-          VERSION: ${{ needs.resolve.outputs.wf010_version }}
+          VERSION: ${{ needs.resolve.outputs.version }}
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           docker run --rm \
@@ -162,18 +173,18 @@ jobs:
     name: Build Arch package (x86_64)
     needs:
       - resolve
+    if: needs.resolve.outputs.build_arch == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - name: Check out main ref
+      - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.resolve.outputs.main_ref }}
           persist-credentials: false
 
       - name: Build Arch package
         env:
-          VERSION: ${{ needs.resolve.outputs.main_version }}
+          VERSION: ${{ needs.resolve.outputs.version }}
         run: |
           mkdir -p "$RUNNER_TEMP/out"
           docker run --rm \
@@ -200,10 +211,9 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - name: Check out main ref
+      - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.resolve.outputs.main_ref }}
           persist-credentials: false
 
       - name: Install Determinate Nix
@@ -225,22 +235,22 @@ jobs:
       - nix
     if: >-
       always()
+      && !cancelled()
       && needs.resolve.outputs.publish == 'true'
       && needs.resolve.result == 'success'
-      && needs.arch.result == 'success'
       && needs.nix.result == 'success'
       && (needs.deb.result == 'success' || needs.deb.result == 'skipped')
       && (needs.rpm.result == 'success' || needs.rpm.result == 'skipped')
+      && (needs.arch.result == 'success' || needs.arch.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
       id-token: write
     steps:
-      - name: Check out main ref
+      - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.resolve.outputs.main_ref }}
           fetch-depth: 0
 
       - name: Download package artifacts
@@ -271,6 +281,32 @@ jobs:
             --bundle artifacts/checksums.txt.sigstore.json \
             artifacts/checksums.txt
 
+      - name: Prepare release notes
+        shell: bash
+        env:
+          RELEASE_LINE: ${{ needs.resolve.outputs.line }}
+        run: |
+          set -euo pipefail
+          if [[ "$RELEASE_LINE" == "0.10" ]]; then
+            cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
+          ## Install
+
+          - Debian and Ubuntu: [apt.wimpys.world](https://apt.wimpys.world/#vectorator)
+          - Fedora and openSUSE: [rpm.wimpys.world](https://rpm.wimpys.world/#vectorator)
+          - Nix and NixOS: [nix.wimpys.world](https://nix.wimpys.world/#vectorator)
+          EOF
+          elif [[ "$RELEASE_LINE" == "0.11" ]]; then
+            cat > "$RUNNER_TEMP/release-notes.md" <<'EOF'
+          ## Install
+
+          - Arch Linux: [pkg.wimpys.world](https://pkg.wimpys.world/#vectorator)
+          - Nix and NixOS: [nix.wimpys.world](https://nix.wimpys.world/#vectorator)
+          EOF
+          else
+            echo "ERROR: unsupported release line '${RELEASE_LINE}'" >&2
+            exit 1
+          fi
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
@@ -278,16 +314,10 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: artifacts/*
-          body: |
-            ## Install
-
-            - Debian and Ubuntu: [apt.wimpys.world](https://apt.wimpys.world/#vectorator)
-            - Fedora and openSUSE: [rpm.wimpys.world](https://rpm.wimpys.world/#vectorator)
-            - Arch Linux: [pkg.wimpys.world](https://pkg.wimpys.world/#vectorator)
-            - Nix and NixOS: [nix.wimpys.world](https://nix.wimpys.world/#vectorator)
+          body_path: ${{ runner.temp }}/release-notes.md
 
       - name: Move latest tag
-        if: ${{ !contains(github.ref_name, '-') }}
+        if: ${{ needs.resolve.outputs.move_latest == 'true' && !contains(github.ref_name, '-') }}
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
