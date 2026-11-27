@@ -199,7 +199,7 @@ button_prepare_config_t preparation(std::uint64_t generation = 1)
 std::string make_svg_fixture(const std::string& contents)
 {
     std::array<char, 64> path{};
-    const std::string pattern = "/tmp/vecdecor-button-svg-XXXXXX";
+    const std::string pattern = "/tmp/vectorator-button-svg-XXXXXX";
     std::copy(pattern.begin(), pattern.end(), path.begin());
     const int descriptor = mkstemp(path.data());
     require(descriptor >= 0, "Could not create the SVG fixture");
@@ -1010,7 +1010,7 @@ int main(int argc, char **argv)
         verify_fallback_line_thickness();
         if (argc == 3)
         {
-            verify_asset_directory(std::string(argv[2]) + "/usr/share/vecdecor/buttons");
+            verify_asset_directory(std::string(argv[2]) + "/usr/share/vectorator/buttons");
         }
 
         verify_renderer(argv[1]);

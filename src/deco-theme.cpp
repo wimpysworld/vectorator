@@ -13,24 +13,24 @@ namespace wf
 {
 namespace pixdecor
 {
-wf::option_wrapper_t<int> border_size{"vecdecor/border_size"};
-wf::option_wrapper_t<bool> titlebar{"vecdecor/titlebar"};
-wf::option_wrapper_t<wf::color_t> fg_color{"vecdecor/fg_color"};
-wf::option_wrapper_t<wf::color_t> bg_color{"vecdecor/bg_color"};
-wf::option_wrapper_t<wf::color_t> fg_text_color{"vecdecor/fg_text_color"};
-wf::option_wrapper_t<wf::color_t> bg_text_color{"vecdecor/bg_text_color"};
-wf::option_wrapper_t<int> button_size{"vecdecor/button_size"};
-wf::option_wrapper_t<int> title_height{"vecdecor/title_height"};
-wf::option_wrapper_t<int> button_y_offset{"vecdecor/button_y_offset"};
-wf::option_wrapper_t<wf::color_t> button_color{"vecdecor/button_color"};
-wf::option_wrapper_t<wf::color_t> button_inactive_color{"vecdecor/button_inactive_color"};
-wf::option_wrapper_t<wf::color_t> button_hover_color{"vecdecor/button_hover_color"};
-wf::option_wrapper_t<wf::color_t> button_pressed_color{"vecdecor/button_pressed_color"};
-wf::option_wrapper_t<double> button_line_thickness{"vecdecor/button_line_thickness"};
+wf::option_wrapper_t<int> border_size{"vectorator/border_size"};
+wf::option_wrapper_t<bool> titlebar{"vectorator/titlebar"};
+wf::option_wrapper_t<wf::color_t> fg_color{"vectorator/fg_color"};
+wf::option_wrapper_t<wf::color_t> bg_color{"vectorator/bg_color"};
+wf::option_wrapper_t<wf::color_t> fg_text_color{"vectorator/fg_text_color"};
+wf::option_wrapper_t<wf::color_t> bg_text_color{"vectorator/bg_text_color"};
+wf::option_wrapper_t<int> button_size{"vectorator/button_size"};
+wf::option_wrapper_t<int> title_height{"vectorator/title_height"};
+wf::option_wrapper_t<int> button_y_offset{"vectorator/button_y_offset"};
+wf::option_wrapper_t<wf::color_t> button_color{"vectorator/button_color"};
+wf::option_wrapper_t<wf::color_t> button_inactive_color{"vectorator/button_inactive_color"};
+wf::option_wrapper_t<wf::color_t> button_hover_color{"vectorator/button_hover_color"};
+wf::option_wrapper_t<wf::color_t> button_pressed_color{"vectorator/button_pressed_color"};
+wf::option_wrapper_t<double> button_line_thickness{"vectorator/button_line_thickness"};
 
 namespace
 {
-wf::option_wrapper_t<std::string> title_font_option{"vecdecor/title_font"};
+wf::option_wrapper_t<std::string> title_font_option{"vectorator/title_font"};
 
 int resolve_font_height_px(int font_size, bool size_is_absolute)
 {

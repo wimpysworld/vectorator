@@ -1,0 +1,3 @@
+#pragma once
+
+#define VECTORATOR_ASSET_DIR @VECTORATOR_ASSET_DIR@

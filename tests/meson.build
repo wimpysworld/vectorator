@@ -13,7 +13,7 @@ options_test = executable(
 button_renderer_test_support = static_library(
     'button-renderer-test-support',
     '../src/deco-button-renderer.cpp',
-    cpp_args: '-DVECDECOR_BUTTON_RENDERER_NO_WAYFIRE',
+    cpp_args: '-DVECTORATOR_BUTTON_RENDERER_NO_WAYFIRE',
     dependencies: [cairo, librsvg, deco_geometry_dep],
 )
 
@@ -86,7 +86,7 @@ if python.found()
         python,
         args: [
             files('test-metadata.py'),
-            join_paths(meson.current_source_dir(), '..', 'metadata', 'vecdecor.xml'),
+            join_paths(meson.current_source_dir(), '..', 'metadata', 'vectorator.xml'),
             join_paths(meson.current_source_dir(), '..', 'assets', 'buttons'),
         ],
     )

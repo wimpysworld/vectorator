@@ -62,8 +62,8 @@ check-locales:
         sub(/^.*<_[^>]+>/, "")
         sub(/<\/_[^>]+>.*$/, "")
         print
-    }' metadata/vecdecor.xml | LC_ALL=C sort -u > "$expected"
-    for catalogue in locale/*/LC_MESSAGES/wf-plugin-vecdecor.po; do
+    }' metadata/vectorator.xml | LC_ALL=C sort -u > "$expected"
+    for catalogue in locale/*/LC_MESSAGES/wf-plugin-vectorator.po; do
         msgfmt --check --output-file=/dev/null "$catalogue"
         if ! diff -u "$expected" <(
             msgattrib --no-obsolete --no-wrap "$catalogue" |
@@ -86,8 +86,9 @@ install-staged: build
     meson install -C build --destdir "$PWD/staged"
     build/tests/test-button-renderer assets/buttons "$PWD/staged"
     for language in es_ES ro zh_CN; do
-        test -f "$PWD/staged/usr/share/locale/$language/LC_MESSAGES/wf-plugin-vecdecor.mo"
+        test -f "$PWD/staged/usr/share/locale/$language/LC_MESSAGES/wf-plugin-vectorator.mo"
     done
+    ! find "$PWD/staged" -name 'wf-plugin-vecdecor.mo' -print -quit | grep -q .
     ! find "$PWD/staged" -name 'wf-plugin-pixdecor.mo' -print -quit | grep -q .
 
 # Remove generated build and staging directories

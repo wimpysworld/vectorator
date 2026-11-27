@@ -385,13 +385,13 @@ void expect_two_draws(const button_backend_probe_t& backend,
 void test_production_button_animation_wiring()
 {
     expect(pixdecor::button_animation_t::duration_option_name() ==
-        "vecdecor/button_hover_duration",
+        "vectorator/button_hover_duration",
         "the production animation wrapper loads button_hover_duration");
 
     int redraw_count = 0;
     std::string loaded_duration_name;
     auto button = make_button(1, redraw_count, loaded_duration_name);
-    expect(loaded_duration_name == "vecdecor/button_hover_duration",
+    expect(loaded_duration_name == "vectorator/button_hover_duration",
         "the production animation wrapper loads button_hover_duration");
     const auto bounds = button.set_button_type(pixdecor::BUTTON_TOGGLE_MAXIMIZE);
     expect(bounds == geometry::logical_bounds_t{2, 3, 18, 20} && redraw_count == 1,
