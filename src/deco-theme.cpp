@@ -1,6 +1,8 @@
 #include "deco-theme.hpp"
+#include "deco-layout-model.hpp"
 #include <wayfire/core.hpp>
 #include <wayfire/opengl.hpp>
+#include <wayfire/toplevel-view.hpp>
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -206,7 +208,7 @@ int vectorator_theme_t::get_base_title_height()
 
 int vectorator_theme_t::get_title_height()
 {
-    const int extension = (maximized && !maximized_borders) ? border_size : 0;
+    const int extension = int(border_size) - get_border_size();
     const int height    = geometry::resolve_geometry(
         get_title_geometry_input(extension)).title_height;
 
@@ -215,7 +217,7 @@ int vectorator_theme_t::get_title_height()
 
 geometry::logical_bounds_t vectorator_theme_t::get_button_bounds()
 {
-    const int extension = (maximized && !maximized_borders) ? border_size : 0;
+    const int extension = int(border_size) - get_border_size();
     return geometry::resolve_geometry(get_title_geometry_input(extension)).button_bounds;
 }
 
@@ -344,7 +346,8 @@ const wf::owned_texture_t*vectorator_theme_t::get_button_texture(
 /** @return The available border for resizing */
 int vectorator_theme_t::get_border_size() const
 {
-    return (!maximized_borders && maximized) ? 0 : border_size;
+    return resolve_tiling_decoration_policy(tiled_edges, wf::TILED_EDGES_ALL,
+        int(border_size), bool(maximized_borders)).border_size;
 }
 
 /** @return The input area for resizing */
@@ -358,9 +361,9 @@ wf::color_t vectorator_theme_t::get_decor_color(bool active) const
     return active ? fg : bg;
 }
 
-void vectorator_theme_t::set_maximize(bool state)
+void vectorator_theme_t::set_tiled_edges(std::uint32_t edges)
 {
-    maximized = state;
+    tiled_edges = edges;
 }
 
 /**

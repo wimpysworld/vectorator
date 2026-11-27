@@ -122,6 +122,22 @@ layout_bounds_t resolve_resize_strip_bounds(layout_bounds_t bounds,
     return bounds;
 }
 
+tiling_decoration_policy_t resolve_tiling_decoration_policy(
+    std::uint32_t tiled_edges, std::uint32_t all_tiled_edges,
+    int configured_border_size, bool maximized_borders)
+{
+    tiling_decoration_policy_t policy;
+    policy.tiled = tiled_edges != 0;
+    policy.fully_maximised = (all_tiled_edges != 0) && (tiled_edges == all_tiled_edges);
+    policy.allow_resize    = !policy.fully_maximised;
+    policy.border_size     = (!maximized_borders && policy.fully_maximised) ?
+        0 : configured_border_size;
+    policy.title_height_extension = configured_border_size - policy.border_size;
+    policy.include_border_areas   = policy.allow_resize || !policy.tiled || maximized_borders;
+    policy.zero_horizontal_offset = policy.fully_maximised && !maximized_borders;
+    return policy;
+}
+
 int resolve_title_area_height(int title_height, int border, bool maximized)
 {
     const std::int64_t height = static_cast<std::int64_t>(title_height) +

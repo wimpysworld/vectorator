@@ -153,9 +153,10 @@ void vectorator_layout_t::create_buttons(const std::vector<button_type_t>& butto
     }
 }
 
-/** Regenerate layout using the new size */
-void vectorator_layout_t::resize(int width, int height)
+/** Regenerate layout using the new size and resize handle availability */
+void vectorator_layout_t::resize(int width, int height, bool allow_resize)
 {
+    this->allow_resize = allow_resize;
     wf::option_wrapper_t<bool> maximized_borders{"vectorator/maximized_borders"};
     wf::option_wrapper_t<int> left_button_spacing{"vectorator/left_button_spacing"};
     wf::option_wrapper_t<int> right_button_spacing{"vectorator/right_button_spacing"};
@@ -252,7 +253,8 @@ void vectorator_layout_t::resize(int width, int height)
     border = MIN_RESIZE_HANDLE_SIZE - theme.get_input_size();
     auto inverse_border = MIN_RESIZE_HANDLE_SIZE - theme.get_border_size();
 
-    if (!maximized || maximized_borders)
+    // Border geometry also determines the region that gets drawn.
+    if (allow_resize || !maximized || maximized_borders)
     {
         /* Resizing edges - top */
         wf::geometry_t border_geometry =
@@ -380,6 +382,11 @@ void vectorator_layout_t::rebuild_input_targets()
         const auto input_size = theme.get_input_size();
         if (area.get_type() & DECORATION_AREA_RESIZE_BIT)
         {
+            if (!allow_resize)
+            {
+                continue;
+            }
+
             geometry = expand_resize_geometry(geometry, area.get_type(), input_size);
         }
 
@@ -474,6 +481,11 @@ nonstd::observer_ptr<decoration_area_t> vectorator_layout_t::find_area_at(
 
         if (area->get_type() & DECORATION_AREA_RESIZE_BIT)
         {
+            if (!allow_resize)
+            {
+                continue;
+            }
+
             g = expand_resize_geometry(g, area->get_type(), b);
         }
 
@@ -509,6 +521,11 @@ nonstd::observer_ptr<decoration_area_t> vectorator_layout_t::find_area_at(
 /** Calculate resize edges based on @current_input */
 uint32_t vectorator_layout_t::calculate_resize_edges() const
 {
+    if (!allow_resize)
+    {
+        return 0;
+    }
+
     uint32_t edges = 0;
     for (auto& area : layout_areas)
     {

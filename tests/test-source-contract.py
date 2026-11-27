@@ -383,6 +383,48 @@ class SourceContractTest(unittest.TestCase):
             "update_cursor must only query resize edges for resize areas",
         )
 
+    def test_partial_tiling_preserves_borders_and_resize_handles(self):
+        theme_header = self.sources[SOURCE_ROOT / "deco-theme.hpp"]
+        theme_source = self.sources[SOURCE_ROOT / "deco-theme.cpp"]
+        layout_source = self.sources[SOURCE_ROOT / "deco-layout.cpp"]
+        subsurface_source = self.sources[SOURCE_ROOT / "deco-subsurface.cpp"]
+
+        self.assertIn(
+            "set_tiled_edges(",
+            theme_header,
+            "deco-theme.hpp must track tiled edges instead of a boolean maximize flag",
+        )
+        self.assertIn(
+            "resolve_tiling_decoration_policy(",
+            theme_source,
+            "deco-theme.cpp must resolve border size via resolve_tiling_decoration_policy",
+        )
+        self.assertIn(
+            "wf::TILED_EDGES_ALL",
+            theme_source,
+            "deco-theme.cpp must compare tiled edges against wf::TILED_EDGES_ALL",
+        )
+        self.assertIn(
+            "if (allow_resize || !maximized || maximized_borders)",
+            layout_source,
+            "deco-layout.cpp must keep border geometry when allow_resize is true",
+        )
+        self.assertIn(
+            "if (!allow_resize)",
+            layout_source,
+            "deco-layout.cpp must gate resize targets and edge calculation on allow_resize",
+        )
+        self.assertIn(
+            "theme.set_tiled_edges(",
+            subsurface_source,
+            "deco-subsurface.cpp must pass tiled edges to the theme",
+        )
+        self.assertIn(
+            "view->pending_tiled_edges() == wf::TILED_EDGES_ALL",
+            subsurface_source,
+            "get_offset must only collapse horizontal offset when all edges are tiled",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

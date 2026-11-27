@@ -804,6 +804,87 @@ void test_zero_thickness_resize_strips_and_cursor_consistency()
     expect(button_release.action == vectorator::DECORATION_ACTION_CLOSE,
         "releasing the button still activates its button action");
 }
+
+void test_tiling_decoration_policy_for_floating_partial_and_maximised()
+{
+    constexpr std::uint32_t edge_top    = 1u << 0;
+    constexpr std::uint32_t edge_bottom = 1u << 1;
+    constexpr std::uint32_t edge_left   = 1u << 2;
+    constexpr std::uint32_t edge_right  = 1u << 3;
+    constexpr std::uint32_t all_edges   = edge_top | edge_bottom | edge_left | edge_right;
+    constexpr int border = 4;
+
+    /* Floating window keeps borders and resize handles regardless of maximized_borders. */
+    for (const bool max_borders : {false, true})
+    {
+        const auto floating = vectorator::resolve_tiling_decoration_policy(
+            0, all_edges, border, max_borders);
+        expect(!floating.tiled && !floating.fully_maximised && floating.allow_resize &&
+            (floating.border_size == border) && (floating.title_height_extension == 0) &&
+            floating.include_border_areas && !floating.zero_horizontal_offset,
+            "floating window keeps borders, resize handles, and border offset");
+    }
+
+    /* Partially tiled windows (half, quarter, and three-edge snaps) keep borders and resize handles. */
+    const std::vector<std::uint32_t> partial_states = {
+        edge_left,
+        edge_top | edge_left,
+        edge_left | edge_top | edge_bottom,
+        edge_right | edge_bottom,
+    };
+    for (const auto edges : partial_states)
+    {
+        for (const bool max_borders : {false, true})
+        {
+            const auto partial = vectorator::resolve_tiling_decoration_policy(
+                edges, all_edges, border, max_borders);
+            expect(partial.tiled && !partial.fully_maximised && partial.allow_resize &&
+                (partial.border_size == border) && (partial.title_height_extension == 0) &&
+                partial.include_border_areas && !partial.zero_horizontal_offset,
+                "partially tiled window keeps configured borders and resize handles");
+        }
+    }
+
+    /* Fully maximised window disables resize handles; maximized_borders controls border drawing. */
+    const auto max_no_borders = vectorator::resolve_tiling_decoration_policy(
+        all_edges, all_edges, border, false);
+    expect(max_no_borders.tiled && max_no_borders.fully_maximised && !max_no_borders.allow_resize &&
+        (max_no_borders.border_size == 0) && (max_no_borders.title_height_extension == border) &&
+        !max_no_borders.include_border_areas && max_no_borders.zero_horizontal_offset,
+        "fully maximised window without maximized_borders drops borders and resize handles");
+
+    const auto max_with_borders = vectorator::resolve_tiling_decoration_policy(
+        all_edges, all_edges, border, true);
+    expect(max_with_borders.tiled && max_with_borders.fully_maximised &&
+        !max_with_borders.allow_resize && (max_with_borders.border_size == border) &&
+        (max_with_borders.title_height_extension == 0) &&
+        max_with_borders.include_border_areas && !max_with_borders.zero_horizontal_offset,
+        "fully maximised window with maximized_borders keeps border drawing but disables resize handles");
+
+    /* Verify input model omits resize handles when allow_resize is false. */
+    fake_timer_t timer;
+    vectorator::layout_input_model_t model{timer};
+    const auto top_strip = vectorator::resolve_resize_strip_bounds(
+        {0, -1, 305, 0}, vectorator::resize_strip_axis_t::horizontal, 5, 5);
+    std::vector<vectorator::layout_target_t> targets = {
+        {0, vectorator::layout_target_kind_t::move, {4, 0, 292, 34},
+            vectorator::BUTTON_CLOSE, 0},
+    };
+    if (max_with_borders.allow_resize)
+    {
+        targets.insert(targets.begin(),
+        {1, vectorator::layout_target_kind_t::resize, top_strip,
+            vectorator::BUTTON_CLOSE, edge_top});
+    }
+
+    model.set_targets(targets);
+    model.motion(100, 2);
+    expect(model.cursor_resize_edges() == 0,
+        "fully maximised window with borders reports no resize cursor");
+    expect(model.press().action == vectorator::DECORATION_ACTION_NONE,
+        "clicking a fully maximised border does not start a resize");
+    model.release();
+}
 }
 
 int main()
@@ -823,5 +904,6 @@ int main()
     test_title_area_height_avoids_content_overlap();
     test_content_box_and_region_subtraction();
     test_zero_thickness_resize_strips_and_cursor_consistency();
+    test_tiling_decoration_policy_for_floating_partial_and_maximised();
     return failures == 0 ? 0 : 1;
 }

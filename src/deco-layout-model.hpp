@@ -67,6 +67,21 @@ enum class resize_strip_axis_t
 layout_bounds_t resolve_resize_strip_bounds(layout_bounds_t bounds,
     resize_strip_axis_t axis, int input_size, int min_resize_handle_size);
 
+struct tiling_decoration_policy_t
+{
+    bool tiled = false;
+    bool fully_maximised = false;
+    bool allow_resize    = true;
+    int border_size = 0;
+    int title_height_extension  = 0;
+    bool include_border_areas   = true;
+    bool zero_horizontal_offset = false;
+};
+
+tiling_decoration_policy_t resolve_tiling_decoration_policy(
+    std::uint32_t tiled_edges, std::uint32_t all_tiled_edges,
+    int configured_border_size, bool maximized_borders);
+
 int resolve_title_area_height(int title_height, int border, bool maximized);
 layout_bounds_t resolve_content_box(int total_width, int total_height,
     int offset_x, int offset_y);

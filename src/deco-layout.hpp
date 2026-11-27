@@ -87,8 +87,8 @@ class vectorator_layout_t
         std::function<void(wlr_box)> damage_callback);
     ~vectorator_layout_t();
 
-    /** Regenerate layout using the new size */
-    void resize(int width, int height);
+    /** Regenerate layout using the new size and resize handle availability */
+    void resize(int width, int height, bool allow_resize);
 
     /**
      * @return The decoration areas which need to be rendered, in top to bottom order.
@@ -134,7 +134,8 @@ class vectorator_layout_t
 
   private:
     vectorator_theme_t& theme;
-    bool maximized = false;
+    bool maximized    = false;
+    bool allow_resize = false;
 
     std::function<void(wlr_box)> damage_callback;
 

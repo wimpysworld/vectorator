@@ -81,7 +81,7 @@ class vectorator_theme_t
     cairo_surface_t *render_text(std::string text, int width, int height, int title_width, int border,
         bool active);
 
-    void set_maximize(bool state);
+    void set_tiled_edges(std::uint32_t edges);
 
   private:
 
@@ -103,7 +103,7 @@ class vectorator_theme_t
     wf::color_t bg;
     wf::color_t fg_text;
     wf::color_t bg_text;
-    bool maximized = false;
+    std::uint32_t tiled_edges = 0;
     button_renderer_t& button_renderer;
     const std::uint64_t& generation;
     button_prepare_config_t prepared_button_config;
