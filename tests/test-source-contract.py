@@ -370,6 +370,36 @@ class SourceContractTest(unittest.TestCase):
             "update_view_decoration must skip unmapped views before updating decorations",
         )
 
+    def test_decoration_rendering_excludes_content_box(self):
+        layout_source = self.sources[SOURCE_ROOT / "deco-layout.cpp"]
+        self.assertIn(
+            "resolve_title_area_height(",
+            layout_source,
+            "deco-layout.cpp must compute title area height via resolve_title_area_height",
+        )
+        self.assertNotIn(
+            "border) / 2 + 1",
+            layout_source,
+            "deco-layout.cpp must not add an extra pixel to the title area height",
+        )
+
+        subsurface_source = self.sources[SOURCE_ROOT / "deco-subsurface.cpp"]
+        self.assertIn(
+            "resolve_content_box(",
+            subsurface_source,
+            "deco-subsurface.cpp must compute the window content box via resolve_content_box",
+        )
+        self.assertIn(
+            "our_region ^=",
+            subsurface_source,
+            "schedule_instructions must subtract the window content box from our_region",
+        )
+        self.assertIn(
+            "self->get_content_box()",
+            subsurface_source,
+            "schedule_instructions must use self->get_content_box()",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -175,6 +175,19 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
         remove_shade_transformers();
     }
 
+    /** @return The window content, in the same coordinates as get_offset() */
+    wf::geometry_t get_content_box()
+    {
+        auto offset    = get_offset();
+        const auto box = resolve_content_box(size.width, size.height, offset.x, offset.y);
+        return {
+            static_cast<double>(box.x),
+            static_cast<double>(box.y),
+            static_cast<double>(box.width),
+            static_cast<double>(box.height),
+        };
+    }
+
     wf::point_t get_offset()
     {
         auto view = _view.lock();
@@ -321,6 +334,9 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
             const wf::render_target_t& target, wf::regionf_t& damage) override
         {
             auto our_region = self->cached_region + wf::pointf_t{self->get_offset()};
+            /* Never draw under the window content: some layout areas extend into it, such as the expanded
+             * move areas of a maximised window. */
+            our_region ^= self->get_content_box();
             wf::regionf_t our_damage = damage & our_region;
             if (!our_damage.empty())
             {

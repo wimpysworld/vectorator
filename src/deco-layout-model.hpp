@@ -58,6 +58,10 @@ struct layout_bounds_t
     bool contains(int px, int py) const;
 };
 
+int resolve_title_area_height(int title_height, int border, bool maximized);
+layout_bounds_t resolve_content_box(int total_width, int total_height,
+    int offset_x, int offset_y);
+
 struct layout_target_t
 {
     std::size_t id = 0;
