@@ -30,4 +30,4 @@ vectorator = shared_module('vectorator',
         ],
         dependencies: [wayfire, deco_geometry_dep, deco_button_renderer_dep],
         install: true,
-        install_dir: join_paths(get_option('libdir'), 'wayfire'))
+        install_dir: plugindir)

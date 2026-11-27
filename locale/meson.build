@@ -1,5 +1,4 @@
-share_dir = join_paths(get_option('prefix'), 'share')
-wayfire_locale_dir = join_paths(share_dir, 'locale')
+wayfire_locale_dir = get_option('localedir')
 
 fs = import('fs')
 

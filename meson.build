@@ -20,6 +20,21 @@ glm = dependency('glm')
 cairo = dependency('cairo')
 librsvg = dependency('librsvg-2.0')
 
+plugindir = get_option('plugindir')
+if plugindir == ''
+    plugindir = wayfire.get_variable(pkgconfig: 'plugindir')
+endif
+
+metadatadir = get_option('metadatadir')
+if metadatadir == ''
+    metadatadir = wayfire.get_variable(pkgconfig: 'metadatadir')
+endif
+
+icondir = get_option('icondir')
+if icondir == ''
+    icondir = wayfire.get_variable(pkgconfig: 'icondir')
+endif
+
 vectorator_data_dir = get_option('datadir')
 if not vectorator_data_dir.startswith('/')
     vectorator_data_dir = join_paths(get_option('prefix'), vectorator_data_dir)
