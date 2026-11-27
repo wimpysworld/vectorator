@@ -44,12 +44,12 @@ wf::geometry_t expand_resize_geometry(wf::geometry_t geometry,
         (type == DECORATION_AREA_RESIZE_BOTTOM)) ?
         resize_strip_axis_t::horizontal : resize_strip_axis_t::vertical;
     const auto expanded = resolve_resize_strip_bounds(
-        {
-            static_cast<int>(geometry.x),
-            static_cast<int>(geometry.y),
-            static_cast<int>(geometry.width),
-            static_cast<int>(geometry.height),
-        },
+                {
+                    static_cast<int>(geometry.x),
+                    static_cast<int>(geometry.y),
+                    static_cast<int>(geometry.width),
+                    static_cast<int>(geometry.height),
+                },
         axis, input_size, MIN_RESIZE_HANDLE_SIZE);
     return {
         static_cast<double>(expanded.x),

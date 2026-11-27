@@ -157,6 +157,8 @@ WAYFIRE_011_IDENTIFIERS = {
         "static_cast<int>(geometry.width)",
         "static_cast<int>(geometry.height)",
         "static_cast<double>(title_area_height)",
+        "static_cast<double>(expanded.width)",
+        "static_cast<double>(expanded.height)",
     },
     "deco-subsurface.cpp": {
         "wf::gles::for_each_scissor_rect",
@@ -164,11 +166,15 @@ WAYFIRE_011_IDENTIFIERS = {
         "our_region ^= self->get_content_box();",
         "static_cast<double>(box.width)",
         "static_cast<double>(box.height)",
+        "const double thickness = deco->theme.get_border_size();",
+        "const double titlebar  = deco->theme.get_title_height() + thickness;",
     },
     "deco-theme.cpp": {
         "wf::gles::for_each_scissor_rect",
         "static_cast<int>(rectangle.width)",
         "static_cast<int>(rectangle.height)",
+        "const std::string titlebar_mode = titlebar;",
+        "pango_layout_set_font_description(layout, font_desc.get());",
     },
     "shade.hpp": {
         "wf::gles::for_each_scissor_rect",
