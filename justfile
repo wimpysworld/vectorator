@@ -91,7 +91,7 @@ install-staged: build
     for language in es_ES ro zh_CN; do
         test -f "$PWD/staged/usr/share/locale/$language/LC_MESSAGES/wf-plugin-vectorator.mo"
     done
-    test -f "$PWD/staged/usr/share/wcm/icons/plugin-vectorator.svg"
+    test -f "$PWD/staged/usr/share/wayfire/icons/plugin-vectorator.svg"
     ! find "$PWD/staged" -name 'wf-plugin-vecdecor.mo' -print -quit | grep -q .
     ! find "$PWD/staged" -name 'wf-plugin-pixdecor.mo' -print -quit | grep -q .
 
