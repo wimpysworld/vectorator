@@ -13,20 +13,21 @@ Vectorator is a configurable vector window decorator plugin for [Wayfire](https:
 - **Smart tiling and CSD shading:** Floating windows use rounded corners and maximised frames use square corners. Partially tiled windows keep resize handles, shaded client-side decoration (CSD) windows keep their top shadow offset, and translucent windows cut out the content region.
 - **Wayfire Config Manager integration:** Vectorator installs `vectorator.xml` and `plugin-vectorator.svg` under **Effects** in Wayfire Config Manager (WCM) with live-reloaded options.
 
-## Get started
+## Install
 
-Install Meson, Ninja, Wayfire development headers, Cairo, `librsvg-2.0`, `gettext`, and `glm` (`main` only), then build against the same `--prefix` as Wayfire:
+| | Platform | Repository |
+| :-: | --- | --- |
+| <img src="https://apt.wimpys.world/logo.svg" width="32" height="32" alt=""> | Debian and Ubuntu | [apt.wimpys.world](https://apt.wimpys.world/#vectorator) |
+| <img src="https://rpm.wimpys.world/logo.svg" width="32" height="32" alt=""> | Fedora and openSUSE | [rpm.wimpys.world](https://rpm.wimpys.world/#vectorator) |
+| <img src="https://pkg.wimpys.world/logo.svg" width="32" height="32" alt=""> | Arch Linux | [pkg.wimpys.world](https://pkg.wimpys.world/#vectorator) |
 
-```console
-git clone https://github.com/wimpysworld/vectorator.git
-cd vectorator
-# For Wayfire 0.10.1: git checkout wayfire-0.10
-meson setup build --prefix=/usr
-ninja -C build
-sudo ninja -C build install
-```
+Each repository is signed, and its page gives the setup steps and keeps Vectorator up to date.
 
-Restart Wayfire, disable other decorators such as `decoration` or `pixdecor`, and add `vectorator` to `wayfire.ini`:
+Packages target Ubuntu 26.04 LTS (Wayfire `0.10`), Fedora 44 (Wayfire `0.10`), and Arch Linux (Wayfire `0.11`). For NixOS (flake overlay) or source builds, see [Installation and branches](https://github.com/wimpysworld/vectorator/wiki/Installation-and-Branches).
+
+## Configure
+
+Disable other decorators such as `decoration` or `pixdecor`, add `vectorator` to `wayfire.ini`, and restart Wayfire:
 
 ```ini
 [core]
@@ -42,7 +43,7 @@ Change sizes, colours, SVG masks, and shading live under **Effects** > **Vectora
 
 ## Documentation
 
-- [Installation and branches](https://github.com/wimpysworld/vectorator/wiki/Installation-and-Branches): `main` and `wayfire-0.10` compatibility matrix, dependencies, installed files, and the Nix development shell.
+- [Installation and branches](https://github.com/wimpysworld/vectorator/wiki/Installation-and-Branches): signed package repositories, `main` and `wayfire-0.10` compatibility matrix, NixOS flake overlay, and source builds.
 - [Configuration](https://github.com/wimpysworld/vectorator/wiki/Configuration): complete `[vectorator]` option reference, logical sizing rules, HiDPI behaviour, and tiling notes.
 - [Button themes and SVG masks](https://github.com/wimpysworld/vectorator/wiki/Button-Themes-and-SVG-Masks): bundled Catppuccin Mocha states and palette, custom alpha-mask recolouring, and procedural fallbacks.
 - [Migrating from Pixdecor](https://github.com/wimpysworld/vectorator/wiki/Migrating-from-Pixdecor): moving `[pixdecor]` to `[vectorator]`, removed effect and shadow keys, and pairing with `winshadows`.

@@ -1,6 +1,16 @@
 # Installation and branches
 
-Vectorator keeps two parallel branches for different Wayfire plugin application binary interfaces (ABIs). Build from the branch that matches your installed Wayfire version.
+Vectorator keeps two parallel branches for different Wayfire plugin application binary interfaces (ABIs). Install a signed package for your distribution, use the NixOS flake overlay, or build from the branch that matches your installed Wayfire version.
+
+## Packages
+
+| | Platform | Repository | Target |
+| :-: | --- | --- | --- |
+| <img src="https://apt.wimpys.world/logo.svg" width="32" height="32" alt=""> | Debian and Ubuntu | [apt.wimpys.world](https://apt.wimpys.world/#vectorator) | Ubuntu 26.04 LTS (Wayfire `0.10`) |
+| <img src="https://rpm.wimpys.world/logo.svg" width="32" height="32" alt=""> | Fedora and openSUSE | [rpm.wimpys.world](https://rpm.wimpys.world/#vectorator) | Fedora 44 (Wayfire `0.10`) |
+| <img src="https://pkg.wimpys.world/logo.svg" width="32" height="32" alt=""> | Arch Linux | [pkg.wimpys.world](https://pkg.wimpys.world/#vectorator) | Arch Linux (Wayfire `0.11`) |
+
+Each repository is signed, and its page gives the setup steps and keeps Vectorator up to date.
 
 ## Branch compatibility matrix
 
