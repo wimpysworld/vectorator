@@ -472,6 +472,40 @@ class SourceContractTest(unittest.TestCase):
             "get_offset must only collapse horizontal offset when all edges are tiled",
         )
 
+    def test_hidpi_title_text_scaling_and_ellipsisation(self):
+        theme_source = self.sources[SOURCE_ROOT / "deco-theme.cpp"]
+        subsurface_source = self.sources[SOURCE_ROOT / "deco-subsurface.cpp"]
+
+        for snippet in (
+            "cairo_surface_set_device_scale(",
+            "resolve_title_text_layout(",
+            "pango_layout_set_width(",
+            "pango_layout_set_ellipsize(layout, PANGO_ELLIPSIZE_END)",
+            "cairo_rectangle(",
+            "cairo_clip(",
+        ):
+            self.assertIn(
+                snippet,
+                theme_source,
+                f"render_text must retain {snippet} for HiDPI title scaling and ellipsisation",
+            )
+
+        self.assertIn(
+            "title_texture.scale",
+            subsurface_source,
+            "update_title must invalidate the cached title texture when output scale changes",
+        )
+        self.assertNotIn(
+            "gtk/gtk.h",
+            theme_source,
+            "render_text HiDPI port must not pull in GTK dependencies",
+        )
+        self.assertNotIn(
+            "gdesktopappinfo.h",
+            theme_source,
+            "render_text HiDPI port must not pull in desktop file scanning",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

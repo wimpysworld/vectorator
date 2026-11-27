@@ -51,6 +51,27 @@ struct raster_size_t
     int height = 1;
 };
 
+struct title_text_layout_input_t
+{
+    int surface_width  = 0;
+    int surface_height = 0;
+    int title_width    = 0;
+    int border = 0;
+    int align  = 1;
+    int text_width  = 0;
+    int text_height = 0;
+    double scale    = 1.0;
+};
+
+struct title_text_layout_t
+{
+    double scale = 1.0;
+    int logical_height = 0;
+    int x = 0;
+    int y = 0;
+    int max_text_width = 0;
+};
+
 struct resolved_asset_identity_t
 {
     std::uint64_t content_hash = 0;
@@ -212,6 +233,7 @@ button_group_positions_t resolve_left_group_positions(const button_group_input_t
 button_group_positions_t resolve_right_group_positions(const button_group_input_t& input);
 
 raster_size_t resolve_raster_size(const logical_size_t& logical_size, double output_scale);
+title_text_layout_t resolve_title_text_layout(const title_text_layout_input_t& input);
 button_cache_key_t resolve_cache_key(const cache_key_input_t& input);
 
 template<class ScheduleIdlePrepare, class Prepare>

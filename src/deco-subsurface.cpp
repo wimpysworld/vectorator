@@ -100,15 +100,17 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
                 (target_width != title_texture.tex.get_size().width) ||
                 (std::string(title_font) != title_texture.title_font_string) ||
                 (target_height != title_texture.tex.get_size().height) ||
+                (scale != title_texture.scale) ||
                 (view->activated != title_texture.rendered_for_activated_state))
             {
                 auto surface = theme.render_text(view->get_title(),
-                    target_width, target_height, width, border, view->activated);
+                    target_width, target_height, width, border, view->activated, scale);
                 title_texture.tex = owned_texture_t{surface};
                 cairo_surface_destroy(surface);
                 title_texture.title_font_string = title_font;
                 title_texture.current_text     = view->get_title();
                 title_texture.title_text_align = int(title_text_align);
+                title_texture.scale = scale;
                 title_texture.rendered_for_activated_state = view->activated;
             }
         }
@@ -121,6 +123,7 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
         bool rendered_for_activated_state = false;
         int title_text_align = int(title_text_align);
         std::string title_font_string = title_font;
+        double scale = 1.0;
     } title_texture;
 
   public:

@@ -346,20 +346,22 @@ void vectorator_theme_t::render_background(const wf::scene::render_instruction_t
  * memory afterwards.
  */
 cairo_surface_t*vectorator_theme_t::render_text(std::string text,
-    int width, int height, int title_width, int border, bool active)
+    int width, int height, int title_width, int border, bool active, double scale)
 {
     const auto format = CAIRO_FORMAT_ARGB32;
     auto surface = cairo_image_surface_create(format, width, height);
 
-    if (height == 0)
+    if ((width <= 0) || (height <= 0))
     {
         return surface;
     }
 
+    const double effective_scale = (std::isfinite(scale) && (scale > 0.0)) ? scale : 1.0;
+    cairo_surface_set_device_scale(surface, effective_scale, effective_scale);
     auto cr = cairo_create(surface);
 
     PangoLayout *layout;
-    int x, w, h;
+    int w, h;
 
     // render text
     auto font_desc = get_font_description();
@@ -370,26 +372,23 @@ cairo_surface_t*vectorator_theme_t::render_text(std::string text,
     cairo_set_source_rgba(cr, active ? fg_text.r : bg_text.r, active ? fg_text.g : bg_text.g,
         active ? fg_text.b : bg_text.b, 1);
     pango_layout_get_pixel_size(layout, &w, &h);
-    switch (int(title_text_align))
-    {
-      // left
-      case 0:
-        x = border;
-        break;
-
-      // right
-      case 2:
-        x = title_width - (w + border);
-        break;
-
-      // center
-      case 1:
-      default:
-        x = (title_width - w) / 2;
-        break;
-    }
-
-    cairo_translate(cr, x, (height - h) / 2);
+    const auto placement = geometry::resolve_title_text_layout({
+                .surface_width  = width,
+                .surface_height = height,
+                .title_width    = title_width,
+                .border = border,
+                .align  = int(title_text_align),
+                .text_width  = w,
+                .text_height = h,
+                .scale = effective_scale,
+            });
+    const int pango_width = std::min(placement.max_text_width,
+        std::numeric_limits<int>::max() / PANGO_SCALE) * PANGO_SCALE;
+    pango_layout_set_width(layout, pango_width);
+    pango_layout_set_ellipsize(layout, PANGO_ELLIPSIZE_END);
+    cairo_rectangle(cr, placement.x, 0, placement.max_text_width, placement.logical_height);
+    cairo_clip(cr);
+    cairo_translate(cr, placement.x, placement.y);
     pango_cairo_show_layout(cr, layout);
     g_object_unref(layout);
     cairo_destroy(cr);

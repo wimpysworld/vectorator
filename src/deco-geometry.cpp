@@ -536,6 +536,61 @@ raster_size_t resolve_raster_size(const logical_size_t& logical_size, double out
     return result;
 }
 
+title_text_layout_t resolve_title_text_layout(const title_text_layout_input_t& input)
+{
+    title_text_layout_t result;
+    result.scale = (std::isfinite(input.scale) && (input.scale > 0.0)) ? input.scale : 1.0;
+
+    const double scaled_height =
+        static_cast<double>(std::max(0, input.surface_height)) / result.scale;
+    if (!std::isfinite(scaled_height) ||
+        (scaled_height >= static_cast<double>(std::numeric_limits<int>::max())))
+    {
+        result.logical_height = std::numeric_limits<int>::max();
+    } else
+    {
+        result.logical_height = std::max(0, static_cast<int>(std::lround(scaled_height)));
+    }
+
+    const std::int64_t safe_border = std::max(0, input.border);
+    const std::int64_t safe_title_width = std::max(0, input.title_width);
+    const std::int64_t safe_text_width  = std::max(0, input.text_width);
+    const std::int64_t safe_text_height = std::max(0, input.text_height);
+
+    std::int64_t x = safe_border;
+    switch (input.align)
+    {
+      // left
+      case 0:
+        x = safe_border;
+        break;
+
+      // right
+      case 2:
+        x = std::max(safe_border, safe_title_width - (safe_text_width + safe_border));
+        break;
+
+      // center
+      case 1:
+      default:
+        x = std::max(safe_border, (safe_title_width - safe_text_width) / 2);
+        break;
+    }
+
+    const std::int64_t max_width = std::max<std::int64_t>(0,
+        safe_title_width - (x + safe_border));
+    const std::int64_t y = (static_cast<std::int64_t>(result.logical_height) -
+        safe_text_height) / 2;
+
+    result.x = static_cast<int>(std::clamp<std::int64_t>(x,
+        std::numeric_limits<int>::min(), std::numeric_limits<int>::max()));
+    result.y = static_cast<int>(std::clamp<std::int64_t>(y,
+        std::numeric_limits<int>::min(), std::numeric_limits<int>::max()));
+    result.max_text_width = static_cast<int>(std::clamp<std::int64_t>(max_width,
+        0, std::numeric_limits<int>::max()));
+    return result;
+}
+
 button_cache_key_t resolve_cache_key(const cache_key_input_t& input)
 {
     button_cache_key_t result;
