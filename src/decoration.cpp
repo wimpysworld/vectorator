@@ -670,6 +670,11 @@ class wayfire_vectorator : public wf::plugin_interface_t
 
     void update_view_decoration(wayfire_view view)
     {
+        if (!view || !view->is_mapped())
+        {
+            return;
+        }
+
         if (auto toplevel = wf::toplevel_cast(view))
         {
             if (!toplevel)
