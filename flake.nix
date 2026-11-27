@@ -1,17 +1,45 @@
 {
-  description = "Development shell for vectorator";
+  description = "Vectorator window decorator plugin for Wayfire";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/c4412d5c82d19c01fe28bec717056ec54bcc92a4";
 
   outputs =
-    { nixpkgs, ... }:
+    { self, nixpkgs, ... }:
     let
+      version =
+        if builtins.pathExists ./nix/version then
+          nixpkgs.lib.strings.trim (builtins.readFile ./nix/version)
+        else
+          "0.0.0-${self.shortRev or "dirty"}";
+
       forAllSystems = nixpkgs.lib.genAttrs [
         "aarch64-linux"
         "x86_64-linux"
       ];
     in
     {
+      overlays.default = final: _prev: {
+        vectorator = final.callPackage ./nix/package.nix {
+          inherit version;
+          src = self;
+        };
+      };
+
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = import nixpkgs { inherit system; };
+          vectorator = pkgs.callPackage ./nix/package.nix {
+            inherit version;
+            src = self;
+          };
+        in
+        {
+          inherit vectorator;
+          default = vectorator;
+        }
+      );
+
       devShells = forAllSystems (
         system:
         let
