@@ -19,6 +19,7 @@ fi
 pacman -Syu --noconfirm --needed \
     meson \
     ninja \
+    cmake \
     pkgconf \
     gettext \
     wayfire \
