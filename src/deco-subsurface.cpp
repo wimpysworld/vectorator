@@ -191,7 +191,7 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
     wf::point_t get_offset()
     {
         auto view = _view.lock();
-        if (view && view->pending_tiled_edges() && !maximized_borders)
+        if (view && (view->pending_tiled_edges() == wf::TILED_EDGES_ALL) && !maximized_borders)
         {
             return {0, -current_titlebar};
         }
@@ -237,11 +237,9 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
             (tiled_edges == wf::TILED_EDGES_ALL) ? background_state_t::maximised :
             tiled_edges ? background_state_t::tiled : background_state_t::floating;
 
-        auto renderables = layout.get_renderable_areas();
-        auto offset =
-            wf::point_t{origin.x,
-            origin.y -
-            ((maximized && !maximized_borders) ? -border / 2 : border / 4)};
+        auto renderables  = layout.get_renderable_areas();
+        const auto offset = wf::point_t{origin.x,
+            origin.y + (maximized ? border / 2 : -border / 4)};
 
         wf::gles::run_in_context([&]
         {
@@ -536,11 +534,14 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
     {
         if (auto view = _view.lock())
         {
-            theme.set_maximize(view->pending_tiled_edges());
-            layout.set_maximize(view->pending_tiled_edges());
+            const uint32_t tiled_edges = view->pending_tiled_edges();
+            const auto policy = resolve_tiling_decoration_policy(
+                tiled_edges, wf::TILED_EDGES_ALL, 0, bool(maximized_borders));
+            theme.set_tiled_edges(tiled_edges);
+            layout.set_maximize(policy.tiled);
             view->damage();
             size = dims;
-            layout.resize(size.width, size.height);
+            layout.resize(size.width, size.height, policy.allow_resize);
             const double scale = view->get_output() ? view->get_output()->handle->scale : 1.0;
             prepare_buttons(scale);
             if (!view->toplevel()->pending().fullscreen)
@@ -557,22 +558,17 @@ class simple_decoration_node_t : public wf::scene::node_t, public wf::pointer_in
         if (auto view = _view.lock())
         {
             view->damage();
-            bool fullscreen = view->toplevel()->pending().fullscreen;
-            bool maximized  = view->toplevel()->pending().tiled_edges;
-            if (fullscreen)
+            const auto& state = view->toplevel()->pending();
+            if (state.fullscreen)
             {
                 current_thickness = 0;
                 current_titlebar  = 0;
                 this->cached_region.clear();
             } else
             {
-                current_thickness = theme.get_border_size();
-                current_titlebar  = theme.get_title_height() +
-                    ((maximized && ((std::string(titlebar_opt) == "never" ||
-                        (std::string(titlebar_opt) == "maximized" && !maximized) ||
-                        (std::string(titlebar_opt) == "windowed" && maximized)) &&
-                        (std::string(titlebar_opt) != "always")) &&
-                        !maximized_borders) ? 0 : current_thickness);
+                theme.set_tiled_edges(state.tiled_edges);
+                current_thickness   = theme.get_border_size();
+                current_titlebar    = theme.get_title_height() + current_thickness;
                 this->cached_region = layout.calculate_region();
             }
 
@@ -666,19 +662,10 @@ wf::decoration_margins_t simple_decorator_t::get_margins(const wf::toplevel_stat
         return {0, 0, 0, 0};
     }
 
-    bool maximized = state.tiled_edges;
-    deco->theme.set_maximize(maximized);
+    deco->theme.set_tiled_edges(state.tiled_edges);
 
-    double thickness = deco->theme.get_border_size();
-    double titlebar  = deco->theme.get_title_height() +
-        ((state.tiled_edges && ((std::string(titlebar_opt) == "never" ||
-            (std::string(titlebar_opt) == "maximized" && !maximized) ||
-            (std::string(titlebar_opt) == "windowed" && maximized)) &&
-            (std::string(titlebar_opt) != "always")) && !maximized_borders) ? 0 : thickness);
-    if (state.tiled_edges && !maximized_borders)
-    {
-        thickness = 0;
-    }
+    const double thickness = deco->theme.get_border_size();
+    const double titlebar  = deco->theme.get_title_height() + thickness;
 
     double shade_progress = 0.0;
     if (auto tr =
