@@ -321,9 +321,39 @@ h3 {
 :root[data-theme="dark"] .terminal {
   box-shadow: var(--mu-card-box-shadow), 0 14px 28px -8px rgba(0, 0, 0, 0.45);
 }
+:root[data-theme="dark"] .primary-action {
+  border-color: #0072ad;
+  background-color: #0072ad;
+}
+:root[data-theme="dark"] .primary-action:is(:hover, :focus) {
+  border-color: #005f91;
+  background-color: #005f91;
+}
+:root[data-theme="dark"] .terminal figcaption,
+:root[data-theme="dark"] .terminal-comment {
+  color: #9aa4b5;
+}
+:root[data-theme="dark"] .terminal-command {
+  color: #38b6ff;
+}
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .terminal {
     box-shadow: var(--mu-card-box-shadow), 0 14px 28px -8px rgba(0, 0, 0, 0.45);
+  }
+  :root:not([data-theme="light"]) .primary-action {
+    border-color: #0072ad;
+    background-color: #0072ad;
+  }
+  :root:not([data-theme="light"]) .primary-action:is(:hover, :focus) {
+    border-color: #005f91;
+    background-color: #005f91;
+  }
+  :root:not([data-theme="light"]) .terminal figcaption,
+  :root:not([data-theme="light"]) .terminal-comment {
+    color: #9aa4b5;
+  }
+  :root:not([data-theme="light"]) .terminal-command {
+    color: #38b6ff;
   }
 }
 .terminal figcaption {
@@ -363,6 +393,7 @@ h3 {
   border-radius: 0;
   font-size: 0.85rem;
   line-height: 1.75;
+  overflow-x: auto;
 }
 .terminal code {
   color: var(--mu-color);
@@ -422,6 +453,9 @@ h3 {
 }
 .feature-list > div:nth-child(3) {
   --feature-accent: var(--mu-warning);
+}
+.feature-list > div:nth-child(4) {
+  --feature-accent: var(--mu-success);
 }
 .feature-number {
   display: inline-block;
@@ -610,6 +644,9 @@ h3 {
 .install-options details > summary:focus-visible {
   outline: 3px solid var(--mu-primary);
   outline-offset: -3px;
+}
+.faq-options {
+  margin-top: 1.75rem;
 }
 /* Simple Icons 16.30.0, with the current theme's text colour. */
 .distro-icon {
