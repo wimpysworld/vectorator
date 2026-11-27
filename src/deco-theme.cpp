@@ -12,7 +12,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 wf::option_wrapper_t<int> border_size{"vectorator/border_size"};
 wf::option_wrapper_t<std::string> titlebar{"vectorator/titlebar"};
@@ -86,7 +86,7 @@ bool same_button_prepare_config(
 }
 
 /** Create a new theme with the default parameters */
-pixdecor_theme_t::pixdecor_theme_t(button_renderer_t& renderer, const std::uint64_t& generation) :
+vectorator_theme_t::vectorator_theme_t(button_renderer_t& renderer, const std::uint64_t& generation) :
     button_renderer(renderer), generation(generation),
     font_description(nullptr, pango_font_description_free)
 {
@@ -94,10 +94,10 @@ pixdecor_theme_t::pixdecor_theme_t(button_renderer_t& renderer, const std::uint6
     update_colors();
 }
 
-pixdecor_theme_t::~pixdecor_theme_t()
+vectorator_theme_t::~vectorator_theme_t()
 {}
 
-void pixdecor_theme_t::update_colors(void)
+void vectorator_theme_t::update_colors(void)
 {
     fg = wf::color_t(fg_color);
     bg = wf::color_t(bg_color);
@@ -106,20 +106,20 @@ void pixdecor_theme_t::update_colors(void)
 }
 
 std::unique_ptr<PangoFontDescription,
-    decltype(& pango_font_description_free)> pixdecor_theme_t::get_font_description()
+    decltype(& pango_font_description_free)> vectorator_theme_t::get_font_description()
 {
     font_description.reset(pango_font_description_from_string(title_font.value().c_str()));
     return std::move(font_description);
 }
 
 /** @return The available height for displaying the title */
-int pixdecor_theme_t::get_font_height_px()
+int vectorator_theme_t::get_font_height_px()
 {
     auto font_desc = get_font_description();
     return resolve_font_height_px(font_desc.get());
 }
 
-int pixdecor_theme_t::get_base_title_height()
+int vectorator_theme_t::get_base_title_height()
 {
     std::unique_ptr<PangoFontDescription, decltype(& pango_font_description_free)> font_desc(
         pango_font_description_from_string(title_font_option.value().c_str()),
@@ -128,7 +128,7 @@ int pixdecor_theme_t::get_base_title_height()
         resolve_font_height_px(font_desc.get()), 0));
 }
 
-int pixdecor_theme_t::get_title_height()
+int vectorator_theme_t::get_title_height()
 {
     const int extension = (maximized && !maximized_borders) ? border_size : 0;
     const int height    = geometry::resolve_geometry(
@@ -141,19 +141,19 @@ int pixdecor_theme_t::get_title_height()
             "never")) ? height : 0;
 }
 
-geometry::logical_bounds_t pixdecor_theme_t::get_button_bounds()
+geometry::logical_bounds_t vectorator_theme_t::get_button_bounds()
 {
     const int extension = (maximized && !maximized_borders) ? border_size : 0;
     return geometry::resolve_geometry(
         get_title_geometry_input(get_font_height_px(), extension)).button_bounds;
 }
 
-geometry::svg_proportions_t pixdecor_theme_t::get_svg_proportions() const
+geometry::svg_proportions_t vectorator_theme_t::get_svg_proportions() const
 {
     return geometry::resolve_svg_proportions(geometry::full_box_svg_proportions());
 }
 
-std::uint64_t pixdecor_theme_t::get_generation() const
+std::uint64_t vectorator_theme_t::get_generation() const
 {
     return generation;
 }
@@ -166,7 +166,7 @@ geometry::rgba_t to_rgba(const wf::color_t& colour)
 }
 }
 
-button_prepare_config_t pixdecor_theme_t::get_button_prepare_config(
+button_prepare_config_t vectorator_theme_t::get_button_prepare_config(
     geometry::logical_size_t logical_size, double output_scale) const
 {
     return {
@@ -184,7 +184,7 @@ button_prepare_config_t pixdecor_theme_t::get_button_prepare_config(
     };
 }
 
-bool pixdecor_theme_t::prepare_buttons(double output_scale)
+bool vectorator_theme_t::prepare_buttons(double output_scale)
 {
     const auto bounds = get_button_bounds();
     const auto config = get_button_prepare_config(
@@ -198,7 +198,7 @@ bool pixdecor_theme_t::prepare_buttons(double output_scale)
     return buttons_prepared;
 }
 
-const uploaded_button_texture_t*pixdecor_theme_t::get_prepared_fallback(
+const uploaded_button_texture_t*vectorator_theme_t::get_prepared_fallback(
     const geometry::button_state_t& state, const button_prepare_config_t& requested) const
 {
     auto fallback_state = state;
@@ -222,7 +222,7 @@ const uploaded_button_texture_t*pixdecor_theme_t::get_prepared_fallback(
     return button_renderer.lookup(fallback_state, prepared_button_config);
 }
 
-const wf::owned_texture_t*pixdecor_theme_t::get_button_texture(
+const wf::owned_texture_t*vectorator_theme_t::get_button_texture(
     const geometry::button_state_t& state, geometry::logical_size_t logical_size,
     double output_scale, const std::function<void()>& damage_callback)
 {
@@ -271,23 +271,23 @@ const wf::owned_texture_t*pixdecor_theme_t::get_button_texture(
 }
 
 /** @return The available border for resizing */
-int pixdecor_theme_t::get_border_size() const
+int vectorator_theme_t::get_border_size() const
 {
     return (!maximized_borders && maximized) ? 0 : border_size;
 }
 
 /** @return The input area for resizing */
-int pixdecor_theme_t::get_input_size() const
+int vectorator_theme_t::get_input_size() const
 {
     return std::max(get_border_size(), MIN_RESIZE_HANDLE_SIZE);
 }
 
-wf::color_t pixdecor_theme_t::get_decor_color(bool active) const
+wf::color_t vectorator_theme_t::get_decor_color(bool active) const
 {
     return active ? fg : bg;
 }
 
-void pixdecor_theme_t::set_maximize(bool state)
+void vectorator_theme_t::set_maximize(bool state)
 {
     maximized = state;
 }
@@ -298,7 +298,7 @@ void pixdecor_theme_t::set_maximize(bool state)
  * @param rectangle The rectangle to redraw.
  * @param active Whether to use active or inactive colors
  */
-void pixdecor_theme_t::render_background(const wf::scene::render_instruction_t& data,
+void vectorator_theme_t::render_background(const wf::scene::render_instruction_t& data,
     wf::geometry_t rectangle, bool active, background_state_t state)
 {
     const auto colour = get_decor_color(active);
@@ -341,7 +341,7 @@ void pixdecor_theme_t::render_background(const wf::scene::render_instruction_t& 
  * Render the given text on a cairo_surface_t with the given size. The caller is responsible for freeing the
  * memory afterwards.
  */
-cairo_surface_t*pixdecor_theme_t::render_text(std::string text,
+cairo_surface_t*vectorator_theme_t::render_text(std::string text,
     int width, int height, int title_width, int border, bool active)
 {
     const auto format = CAIRO_FORMAT_ARGB32;

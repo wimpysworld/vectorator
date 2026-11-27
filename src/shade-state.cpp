@@ -5,7 +5,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 shade_control_plan_t shade_state_model_t::plan_control(bool enabled, bool shade,
     bool view_mapped, bool transformer_present)

@@ -4,7 +4,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 struct shade_control_plan_t
 {

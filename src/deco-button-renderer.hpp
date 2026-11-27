@@ -14,7 +14,7 @@ namespace wf
 {
 struct owned_texture_t;
 
-namespace pixdecor
+namespace vectorator
 {
 enum class button_asset_t
 {

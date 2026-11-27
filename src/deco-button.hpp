@@ -11,9 +11,9 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
-class pixdecor_theme_t;
+class vectorator_theme_t;
 
 class button_render_backend_t
 {
@@ -42,7 +42,7 @@ class button_t
      * @param damage_callback   A callback to execute when the button needs a repaint. Damage won't be
      * reported while render() is being called.
      */
-    button_t(pixdecor_theme_t& theme,
+    button_t(vectorator_theme_t& theme,
         std::function<void()> damage_callback);
 
     button_t(button_runtime_t runtime,
@@ -85,7 +85,7 @@ class button_t
     std::function<void()> damage_callback;
 
   private:
-    pixdecor_theme_t *theme = nullptr;
+    vectorator_theme_t *theme = nullptr;
     std::function<geometry::logical_bounds_t()> get_button_bounds;
     std::function<void()> schedule_redraw;
     button_type_t type;

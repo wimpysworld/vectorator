@@ -7,7 +7,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 enum class background_state_t
 {

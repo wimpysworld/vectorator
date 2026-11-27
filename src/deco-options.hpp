@@ -2,7 +2,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 template<class ButtonSizeOption, class TitleHeightOption, class RecreateFrames>
 void register_size_option_callbacks(ButtonSizeOption& button_size, TitleHeightOption& title_height,

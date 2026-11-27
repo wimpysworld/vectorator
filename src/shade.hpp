@@ -15,11 +15,11 @@
 #include "deco-subsurface.hpp"
 #include "shade-state.hpp"
 
-const std::string shade_transformer_name = "pixdecor_shade";
+const std::string shade_transformer_name = "vectorator_shade";
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 using namespace wf::scene;
 using namespace wf::animation;
@@ -58,7 +58,7 @@ class shade_animation_t : public duration_t, public shade_animation_backend_t
         duration_t::start();
     }
 };
-class pixdecor_shade : public wf::scene::view_2d_transformer_t
+class vectorator_shade : public wf::scene::view_2d_transformer_t
 {
     nonstd::observer_ptr<simple_decorator_t> deco = nullptr;
     wayfire_view view;
@@ -103,12 +103,12 @@ class pixdecor_shade : public wf::scene::view_2d_transformer_t
             push_to_parent(ev->region);
         };
 
-        pixdecor_shade *self;
+        vectorator_shade *self;
         wayfire_view view;
         damage_callback push_to_parent;
 
       public:
-        simple_node_render_instance_t(pixdecor_shade *self, damage_callback push_damage,
+        simple_node_render_instance_t(vectorator_shade *self, damage_callback push_damage,
             wayfire_view view) : wf::scene::transformer_render_instance_t<transformer_base_node_t>(self,
                 push_damage,
                 view->get_output())
@@ -181,7 +181,7 @@ class pixdecor_shade : public wf::scene::view_2d_transformer_t
         }
     };
 
-    pixdecor_shade(wayfire_view view, int titlebar_height) : wf::scene::view_2d_transformer_t(view)
+    vectorator_shade(wayfire_view view, int titlebar_height) : wf::scene::view_2d_transformer_t(view)
     {
         this->view   = view;
         this->output = view->get_output();
@@ -327,7 +327,7 @@ class pixdecor_shade : public wf::scene::view_2d_transformer_t
         return production.direction();
     }
 
-    virtual ~pixdecor_shade()
+    virtual ~vectorator_shade()
     {
         remove_frame_callback();
     }

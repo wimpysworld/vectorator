@@ -7,9 +7,9 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
-button_t::button_t(pixdecor_theme_t& t, std::function<void()> damage) :
+button_t::button_t(vectorator_theme_t& t, std::function<void()> damage) :
     damage_callback(std::move(damage)), theme(&t),
     get_button_bounds([this] { return theme->get_button_bounds(); }),
     hover(std::make_unique<button_animation_t>([] (const std::string& option_name)
@@ -39,14 +39,14 @@ void button_t::render(const wf::scene::render_instruction_t& data, wf::geometry_
     class wayfire_button_backend_t : public button_render_backend_t
     {
       public:
-        pixdecor_theme_t& theme;
+        vectorator_theme_t& theme;
         const wf::scene::render_instruction_t& data;
         wf::geometry_t button_geometry;
         const std::function<void()>& damage_callback;
         const wf::owned_texture_t *normal_texture  = nullptr;
         const wf::owned_texture_t *hovered_texture = nullptr;
 
-        wayfire_button_backend_t(pixdecor_theme_t& theme,
+        wayfire_button_backend_t(vectorator_theme_t& theme,
             const wf::scene::render_instruction_t& data, wf::geometry_t button_geometry,
             const std::function<void()>& damage_callback) :
             theme(theme), data(data), button_geometry(button_geometry),

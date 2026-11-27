@@ -6,7 +6,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 namespace
 {

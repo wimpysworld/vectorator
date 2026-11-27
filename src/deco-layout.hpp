@@ -8,7 +8,7 @@
 
 namespace wf
 {
-namespace pixdecor
+namespace vectorator
 {
 static constexpr uint32_t DECORATION_AREA_RENDERABLE_BIT = (1 << 16);
 static constexpr uint32_t DECORATION_AREA_RESIZE_BIT     = (1 << 17);
@@ -48,7 +48,7 @@ struct decoration_area_t
      */
     decoration_area_t(wf::geometry_t g,
         std::function<void(wf::geometry_t)> damage_callback,
-        pixdecor_theme_t& theme);
+        vectorator_theme_t& theme);
 
     /** @return The geometry of the decoration area, relative to the layout */
     wf::geometry_t get_geometry() const;
@@ -68,13 +68,13 @@ struct decoration_area_t
 };
 
 
-class pixdecor_theme_t;
+class vectorator_theme_t;
 /**
  * Manages the layout of the decorations, i.e positioning of the title, buttons, etc.
  *
  * Also dispatches the input events to the appropriate place.
  */
-class pixdecor_layout_t
+class vectorator_layout_t
 {
   public:
     /**
@@ -83,9 +83,9 @@ class pixdecor_layout_t
      *
      * @param damage_callback The function to be called when a part of the layout needs a repaint.
      */
-    pixdecor_layout_t(pixdecor_theme_t& theme,
+    vectorator_layout_t(vectorator_theme_t& theme,
         std::function<void(wf::geometry_t)> damage_callback);
-    ~pixdecor_layout_t();
+    ~vectorator_layout_t();
 
     /** Regenerate layout using the new size */
     void resize(int width, int height);
@@ -133,7 +133,7 @@ class pixdecor_layout_t
     void set_maximize(bool state);
 
   private:
-    pixdecor_theme_t& theme;
+    vectorator_theme_t& theme;
     bool maximized = false;
 
     std::function<void(wf::geometry_t)> damage_callback;
