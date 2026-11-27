@@ -156,10 +156,14 @@ WAYFIRE_011_IDENTIFIERS = {
         "wf::regionf_t vectorator_layout_t::calculate_region() const",
         "static_cast<int>(geometry.width)",
         "static_cast<int>(geometry.height)",
+        "static_cast<double>(title_area_height)",
     },
     "deco-subsurface.cpp": {
         "wf::gles::for_each_scissor_rect",
         "wf::regionf_t cached_region",
+        "our_region ^= self->get_content_box();",
+        "static_cast<double>(box.width)",
+        "static_cast<double>(box.height)",
     },
     "deco-theme.cpp": {
         "wf::gles::for_each_scissor_rect",
@@ -169,6 +173,7 @@ WAYFIRE_011_IDENTIFIERS = {
     "shade.hpp": {
         "wf::gles::for_each_scissor_rect",
         "wf::regionf_t& damage",
+        "shade_region  &= src_box;",
     },
 }
 
