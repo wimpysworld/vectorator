@@ -79,7 +79,7 @@ class vectorator_theme_t
      * the memory afterwards.
      */
     cairo_surface_t *render_text(std::string text, int width, int height, int title_width, int border,
-        bool active);
+        bool active, double scale);
 
     void set_tiled_edges(std::uint32_t edges);
 

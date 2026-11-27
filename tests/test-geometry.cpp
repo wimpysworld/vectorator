@@ -618,6 +618,98 @@ void test_button_frame_cache_decision()
     expect((prepare_calls == 2) && (damage_requests == 1),
         "failed deferred preparation does not request damage");
 }
+
+void test_title_text_layout()
+{
+    /* Fitting titles preserve left, centre, and right alignment inside the title area. */
+    const auto left_fit = geometry::resolve_title_text_layout({
+            .surface_width  = 200,
+            .surface_height = 30,
+            .title_width    = 200,
+            .border = 4,
+            .align  = 0,
+            .text_width  = 80,
+            .text_height = 16,
+            .scale = 1.0,
+        });
+    expect((left_fit.x == 4) && (left_fit.y == 7) && (left_fit.max_text_width == 192) &&
+        (left_fit.logical_height == 30),
+        "left-aligned fitting title uses border padding and vertical centring");
+
+    const auto centre_fit = geometry::resolve_title_text_layout({
+            .surface_width  = 400,
+            .surface_height = 60,
+            .title_width    = 200,
+            .border = 4,
+            .align  = 1,
+            .text_width  = 80,
+            .text_height = 16,
+            .scale = 2.0,
+        });
+    expect((centre_fit.scale == 2.0) && (centre_fit.logical_height == 30) &&
+        (centre_fit.x == 60) && (centre_fit.y == 7) && (centre_fit.max_text_width == 136),
+        "HiDPI 2x centred title centres in logical pixels rather than physical pixels");
+
+    const auto right_fit = geometry::resolve_title_text_layout({
+            .surface_width  = 300,
+            .surface_height = 45,
+            .title_width    = 200,
+            .border = 4,
+            .align  = 2,
+            .text_width  = 80,
+            .text_height = 16,
+            .scale = 1.5,
+        });
+    expect((right_fit.scale == 1.5) && (right_fit.logical_height == 30) &&
+        (right_fit.x == 116) && (right_fit.y == 7) && (right_fit.max_text_width == 80),
+        "HiDPI 1.5x right-aligned title aligns flush to the right border in logical pixels");
+
+    /* Overflowing titles clamp to the left border and constrain width for ellipsisation. */
+    for (const int align : {0, 1, 2})
+    {
+        const auto overflow = geometry::resolve_title_text_layout({
+                .surface_width  = 400,
+                .surface_height = 60,
+                .title_width    = 200,
+                .border = 4,
+                .align  = align,
+                .text_width  = 400,
+                .text_height = 16,
+                .scale = 2.0,
+            });
+        expect((overflow.x == 4) && (overflow.max_text_width == 192) &&
+            (overflow.logical_height == 30) && (overflow.y == 7),
+            "overflowing title clamps to border and constrains width for ellipsisation");
+    }
+
+    /* Very narrow title areas clamp available text width to zero without going negative. */
+    const auto narrow = geometry::resolve_title_text_layout({
+            .surface_width  = 12,
+            .surface_height = 60,
+            .title_width    = 6,
+            .border = 4,
+            .align  = 1,
+            .text_width  = 40,
+            .text_height = 16,
+            .scale = 2.0,
+        });
+    expect((narrow.x == 4) && (narrow.max_text_width == 0),
+        "narrow title area clamps available text width to zero");
+
+    /* Non-positive or non-finite scale values fall back safely to 1.0. */
+    const auto invalid_scale = geometry::resolve_title_text_layout({
+            .surface_width  = 200,
+            .surface_height = 30,
+            .title_width    = 200,
+            .border = 4,
+            .align  = 1,
+            .text_width  = 80,
+            .text_height = 16,
+            .scale = 0.0,
+        });
+    expect((invalid_scale.scale == 1.0) && (invalid_scale.logical_height == 30),
+        "invalid scale falls back to 1.0");
+}
 }
 
 int main()
@@ -632,5 +724,6 @@ int main()
     test_scale_and_cache_contracts();
     test_complete_cache_key_contract();
     test_button_frame_cache_decision();
+    test_title_text_layout();
     return failures == 0 ? 0 : 1;
 }
