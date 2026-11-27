@@ -1,1 +1,1 @@
-Edit this documentation in the repository's `wiki/` directory.
+[Vectorator](https://vectorator.wimpys.world) | [Repository](https://github.com/wimpysworld/vectorator) | [Issues](https://github.com/wimpysworld/vectorator/issues) | Edit these pages in the repository's `wiki/` directory.
