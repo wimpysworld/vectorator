@@ -1,383 +1,384 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: PACKAGE VERSION\n"
+"Project-Id-Version: \n"
 "POT-Creation-Date: 2026-08-21 10:22+0100\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2025-09-15 14:29+0300\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: es_ES\n"
+"Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.7\n"
 
 #. (itstool) path: plugin/_short
-#: metadata/vecdecor.xml:4
-msgid "Vecdecor"
-msgstr "Vecdecor"
+#: metadata/vectorator.xml:4
+msgid "Vectorator"
+msgstr "Vectorator"
 
 #. (itstool) path: plugin/_long
-#: metadata/vecdecor.xml:5
+#: metadata/vectorator.xml:5
 msgid "A highly configurable and optionally fancy decorator plugin for Wayfire."
-msgstr "Un complemento decorador altamente configurable y opcionalmente elegante para wayfire."
+msgstr "Un decorator foarte configurabil și opțional extravagant pentru wayfire."
 
 #. (itstool) path: group/_short
-#: metadata/vecdecor.xml:8
+#: metadata/vectorator.xml:8
 msgid "General"
-msgstr "General"
+msgstr "Generale"
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:10
+#: metadata/vectorator.xml:10
 msgid "Border size"
-msgstr "Tamaño del borde"
+msgstr "Dimensiunea bordurii"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:11
+#: metadata/vectorator.xml:11
 msgid "Sets the border size in pixels."
-msgstr "Establece el tamaño del borde en píxeles."
+msgstr "Stabilește dimensiunea bordurii în pixeli."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:16
+#: metadata/vectorator.xml:16
 msgid "Titlebar"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:17
+#: metadata/vectorator.xml:17
 #, fuzzy
 msgid "Whether or not to render titlebar with title text and buttons."
-msgstr "Cuándo renderizar una barra de título con el texto del título y los botones."
+msgstr "Când să se deseneze o bară de titlu cu textul titlului și butoanele."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:21
+#: metadata/vectorator.xml:21
 msgid "Titlebar Height"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:22
+#: metadata/vectorator.xml:22
 msgid "Sets the titlebar height in logical pixels. A value of 0 selects automatic sizing."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:27
+#: metadata/vectorator.xml:27
 msgid "Draw borders on maximized windows"
-msgstr "Dibujar bordes en ventanas maximizadas"
+msgstr "Desenează borduri pe ferestrele maximizate"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:28
+#: metadata/vectorator.xml:28
 msgid "Whether or not to render side and bottom decorations on maximized windows."
-msgstr "Si se deben renderizar o no las decoraciones laterales e inferiores en ventanas maximizadas."
+msgstr "Dacă să se deseneze decorațiile laterale și de jos pe ferestrele maximizate sau nu."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:32
+#: metadata/vectorator.xml:32
 msgid "Decoration disabled for specified window types"
-msgstr "Decoración desactivada para tipos de ventana especificados"
+msgstr "Decorarea dezactivată pentru tipurile specificate de ferestre"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:33
+#: metadata/vectorator.xml:33
 msgid "Disables window decoration for windows matching the specified criteria."
-msgstr "Desactiva la decoración de ventana para las ventanas que coinciden con los criterios especificados."
+msgstr "Dezactivează decorarea ferestrelor care îndeplinesc criteriile specificate."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:37
+#: metadata/vectorator.xml:37
 msgid "Decoration applied for specified window types"
-msgstr "Decoración aplicada para tipos de ventana especificados"
+msgstr "Decorarea aplicată pentru tipurile specificate de ferestre"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:38
+#: metadata/vectorator.xml:38
 msgid "Forces window decoration for windows matching the specified criteria."
-msgstr "Fuerza la decoración de ventana para las ventanas que coinciden con los criterios especificados."
+msgstr "Forțează decorarea ferestrelor care îndeplinesc criteriile specificate."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:42
+#: metadata/vectorator.xml:42
 msgid "Title Font"
-msgstr "Fuente del título"
+msgstr "Fontul titlului"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:43
+#: metadata/vectorator.xml:43
 #, fuzzy
 msgid "Font to use for the titlebar. Uses the system font by default or if invalid."
-msgstr "Fuente a usar para la barra de título. El tamaño de la fuente determina la altura de la barra de título."
+msgstr "Fontul de folosit pentru bara de titlu. Dimensiunea fontului determină înălțimea barei de titlu."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:47
+#: metadata/vectorator.xml:47
 msgid "Color when focused"
-msgstr "Color cuando está enfocado"
+msgstr "Culoare când este focalizată"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:48
+#: metadata/vectorator.xml:48
 msgid "Color of the window border when it has focus."
-msgstr "Color del borde de la ventana cuando está enfocada."
+msgstr "Culoarea marginii ferestrei când aceasta deține focalizarea."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:52
+#: metadata/vectorator.xml:52
 msgid "Color when not focused"
-msgstr "Color cuando no está enfocado"
+msgstr "Culoare când nu este focalizată"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:53
+#: metadata/vectorator.xml:53
 msgid "Color of the window border when it does not have focus."
-msgstr "Color del borde de la ventana cuando no está enfocada."
+msgstr "Culoarea marginii ferestrei când aceasta nu deține focalizarea."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:57
+#: metadata/vectorator.xml:57
 msgid "Text color when focused"
-msgstr "Color del texto cuando está enfocado"
+msgstr "Culoarea textului când este focalizată"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:58
+#: metadata/vectorator.xml:58
 msgid "Color of the window titlebar text when it has focus."
-msgstr "Color del texto de la barra de título de la ventana cuando está enfocada."
+msgstr "Culoarea textului titlului ferestrei când aceasta deține focalizarea."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:62
+#: metadata/vectorator.xml:62
 msgid "Text color when not focused"
-msgstr "Color del texto cuando no está enfocado"
+msgstr "Culoarea textului când nu este focalizată"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:63
+#: metadata/vectorator.xml:63
 msgid "Color of the window titlebar text when it does not have focus."
-msgstr "Color del texto de la barra de título de la ventana cuando no está enfocada."
+msgstr "Culoarea textului titlului ferestrei când aceasta nu deține focalizarea."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:67
+#: metadata/vectorator.xml:67
 msgid "Titlebar Text Alignment"
-msgstr "Alineación del texto de la barra de título"
+msgstr "Alinierea textului titlului"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:68
+#: metadata/vectorator.xml:68
 msgid "Sets the alignment of the titlebar text."
-msgstr "Establece la alineación del texto de la barra de título."
+msgstr "Stabilește alinierea textului barei de titlu."
 
 #. (itstool) path: desc/_name
-#: metadata/vecdecor.xml:72
+#: metadata/vectorator.xml:72
 msgid "Left"
-msgstr "Izquierda"
+msgstr "Stânga"
 
 #. (itstool) path: desc/_name
-#: metadata/vecdecor.xml:76
+#: metadata/vectorator.xml:76
 msgid "Center"
-msgstr "Centro"
+msgstr "Centru"
 
 #. (itstool) path: desc/_name
-#: metadata/vecdecor.xml:80
+#: metadata/vectorator.xml:80
 msgid "Right"
-msgstr "Derecha"
+msgstr "Dreapta"
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:84
+#: metadata/vectorator.xml:84
 msgid "Rounded Corner Radius"
-msgstr "Radio de las esquinas redondeadas"
+msgstr "Raza colțurilor rotunjite"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:85
+#: metadata/vectorator.xml:85
 msgid "The radius for corners."
-msgstr "El radio de las esquinas."
+msgstr "Raza de folosit pentru colțuri."
 
 #. (itstool) path: group/_short
-#: metadata/vecdecor.xml:91
+#: metadata/vectorator.xml:91
 msgid "Buttons"
-msgstr "Botones"
+msgstr "Butoane"
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:93
+#: metadata/vectorator.xml:93
 msgid "Button Size"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:94
+#: metadata/vectorator.xml:94
 msgid "Sets the button size in logical pixels. A value of 0 selects automatic sizing."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:99
+#: metadata/vectorator.xml:99
 msgid "Button Colour"
-msgstr "Color del botón"
+msgstr "Culoarea butoanelor"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:100
+#: metadata/vectorator.xml:100
 msgid "Glyph colour for custom SVG masks and active procedural fallback controls."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:104
+#: metadata/vectorator.xml:104
 msgid "Inactive Button Colour"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:105
+#: metadata/vectorator.xml:105
 msgid "Glyph colour for custom SVG masks and inactive procedural fallback controls."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:109
+#: metadata/vectorator.xml:109
 msgid "Hover Button Colour"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:110
+#: metadata/vectorator.xml:110
 msgid "Hover background colour for custom SVG masks and procedural fallback controls."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:114
+#: metadata/vectorator.xml:114
 msgid "Pressed Button Colour"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:115
+#: metadata/vectorator.xml:115
 msgid "Pressed background colour for custom SVG masks and procedural fallback controls."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:119
+#: metadata/vectorator.xml:119
 msgid "Button Line Thickness"
-msgstr "Grosor de la línea del botón"
+msgstr "Grosimea liniei butoanelor"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:120
+#: metadata/vectorator.xml:120
 msgid "The line thickness for procedural fallback controls. SVG controls define their own line thickness."
-msgstr "El grosor de línea de los controles alternativos dibujados mediante procedimientos. Los controles SVG definen su propio grosor de línea."
+msgstr "Grosimea liniei pentru controalele de rezervă generate procedural. Controalele SVG își definesc propria grosime a liniei."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:125
+#: metadata/vectorator.xml:125
 msgid "Left Button Spacing"
-msgstr "Espaciado del botón izquierdo"
+msgstr "Spațierea butoanelor din stânga"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:126
+#: metadata/vectorator.xml:126
 msgid "The space between each button on the left."
-msgstr "El espacio entre cada botón de la izquierda."
+msgstr "Spațiul adăugat între butoanele de pe stânga."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:131
+#: metadata/vectorator.xml:131
 msgid "Right Button Spacing"
-msgstr "Espaciado del botón derecho"
+msgstr "Spațierea butoanelor din dreapta"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:132
+#: metadata/vectorator.xml:132
 msgid "The space between each button on the right."
-msgstr "El espacio entre cada botón de la derecha."
+msgstr "Spațiul adăugat între butoanele de pe dreapta."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:137
+#: metadata/vectorator.xml:137
 msgid "Left Button X Offset"
-msgstr "Desplazamiento X del botón izquierdo"
+msgstr "Deviație pe X pentru butoanele din stânga"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:138
+#: metadata/vectorator.xml:138
 msgid "Use this option to move the buttons on the left to the left or right."
-msgstr "Use esta opción para mover los botones de la izquierda hacia la izquierda o la derecha."
+msgstr "Folosiți această opțiune pentru a muta butoanele de pe stânga mai la stânga sau mai la dreapta."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:142
+#: metadata/vectorator.xml:142
 msgid "Right Button X Offset"
-msgstr "Desplazamiento X del botón derecho"
+msgstr "Deviație pe X pentru butoanele din dreapta"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:143
+#: metadata/vectorator.xml:143
 msgid "Use this option to move the buttons on the right to the left or right."
-msgstr "Use esta opción para mover los botones de la derecha hacia la izquierda o la derecha."
+msgstr "Folosiți această opțiune pentru a muta butoanele de pe dreapta mai la stânga sau mai la dreapta."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:147
+#: metadata/vectorator.xml:147
 msgid "Button Y Offset"
-msgstr "Desplazamiento Y del botón"
+msgstr "Poziția pe Y a butoanelor"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:148
+#: metadata/vectorator.xml:148
 msgid "Use this option to move buttons up or down."
-msgstr "Use esta opción para mover los botones hacia arriba o hacia abajo."
+msgstr "Folosiți această opțiune pentru a muta butoanele mai sus sau mai jos."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:152
+#: metadata/vectorator.xml:152
 msgid "Button Hover Animation Duration"
-msgstr "Duración de la animación al pasar el ratón por el botón"
+msgstr "Durata animației de planare pe butoane"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:153
+#: metadata/vectorator.xml:153
 msgid "The time the hover animation will last, in milliseconds."
-msgstr "El tiempo que durará la animación al pasar el ratón, en milisegundos."
+msgstr "Timpul în milisecunde pe care îl va dura animația când se planează pe butoane."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:158
+#: metadata/vectorator.xml:158
 msgid "Minimise Button SVG"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:159
+#: metadata/vectorator.xml:159
 msgid "A custom SVG mask that overrides every state of the minimise button."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:164
+#: metadata/vectorator.xml:164
 msgid "Maximise Button SVG"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:165
+#: metadata/vectorator.xml:165
 msgid "A custom SVG mask that overrides every state of the maximise button."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:170
+#: metadata/vectorator.xml:170
 msgid "Restore Button SVG"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:171
+#: metadata/vectorator.xml:171
 msgid "A custom SVG mask that overrides every state of the restore button."
 msgstr ""
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:176
+#: metadata/vectorator.xml:176
 msgid "Close Button SVG"
 msgstr ""
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:177
+#: metadata/vectorator.xml:177
 msgid "A custom SVG mask that overrides every state of the close button."
 msgstr ""
 
 #. (itstool) path: group/_short
-#: metadata/vecdecor.xml:183
+#: metadata/vectorator.xml:183
 msgid "Shade"
-msgstr ""
+msgstr "Restrângere"
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:185
+#: metadata/vectorator.xml:185
 msgid "Enable Shade Effect"
-msgstr ""
+msgstr "Activează efectul de restrângere"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:186
-msgid "Use the axis binding or scroll on the titlebar of Vecdecor windows to shade windows into their respective titlebars."
-msgstr ""
+#: metadata/vectorator.xml:186
+msgid "Use the axis binding or scroll on the titlebar of Vectorator windows to shade windows into their respective titlebars."
+msgstr "Folosiți asocierea de axă sau derulați pe bara de titlu a ferestrelor decorate de Vectorator pentru a le restrânge în barele de titlu respective."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:190
+#: metadata/vectorator.xml:190
 msgid "Shade Duration"
-msgstr ""
+msgstr "Durata restrângerii"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:191
+#: metadata/vectorator.xml:191
 msgid "The duration of the shade animation in milliseconds."
-msgstr ""
+msgstr "Durata animației de restrângere, în milisecunde."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:196
+#: metadata/vectorator.xml:196
 msgid "Shade Modifier"
-msgstr ""
+msgstr "Modificator de restrângere"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:197
+#: metadata/vectorator.xml:197
 msgid "When the shade modifier key is held down, you can scroll down and up to shade and unshade the window."
-msgstr ""
+msgstr "Când tasta modificator pentru restrângere este apăsată, puteți derula în jos și în sus pentru a restrânge fereastra sau a o readuce la starea inițială."
 
 #. (itstool) path: option/_short
-#: metadata/vecdecor.xml:201
+#: metadata/vectorator.xml:201
 msgid "Toggle Window Shade"
-msgstr ""
+msgstr "Comutare restrângere fereastră"
 
 #. (itstool) path: option/_long
-#: metadata/vecdecor.xml:202
+#: metadata/vectorator.xml:202
 msgid "Toggles shade for the active window."
-msgstr ""
+msgstr "Comută restrângerea ferestrei active."
