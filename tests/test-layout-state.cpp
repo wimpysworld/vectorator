@@ -668,6 +668,60 @@ void test_titlebar_drag_clears_double_click()
         }
     }
 }
+
+void test_title_area_height_avoids_content_overlap()
+{
+    for (const int border : {0, 1, 4, 5})
+    {
+        const int title_height = 30;
+        const int floating_y   = border / 2;
+        const int floating_h   = vectorator::resolve_title_area_height(title_height, border, false);
+        expect(floating_h == title_height + border / 2,
+            "floating title area height does not add an extra pixel");
+        expect(floating_y + floating_h <= title_height + border,
+            "floating title area ends at or above the content top edge");
+
+        const int max_h = vectorator::resolve_title_area_height(title_height, border, true);
+        expect(max_h == title_height,
+            "maximised title area height matches the titlebar height");
+    }
+
+    expect(vectorator::resolve_title_area_height(0, 0, true) == 1,
+        "title area height clamps to at least 1");
+}
+
+void test_content_box_and_region_subtraction()
+{
+    const auto floating = vectorator::resolve_content_box(808, 638, -4, -34);
+    expect((floating.x == 0) && (floating.y == 0) &&
+        (floating.width == 800) && (floating.height == 600),
+        "floating content box removes side, bottom, and titlebar margins");
+
+    const auto maximised = vectorator::resolve_content_box(800, 634, 0, -34);
+    expect((maximised.x == 0) && (maximised.y == 0) &&
+        (maximised.width == 800) && (maximised.height == 600),
+        "maximised content box removes only the titlebar margin");
+
+    const auto fullscreen = vectorator::resolve_content_box(800, 600, 0, 0);
+    expect((fullscreen.x == 0) && (fullscreen.y == 0) &&
+        (fullscreen.width == 800) && (fullscreen.height == 600),
+        "fullscreen content box matches the full view dimensions");
+
+    const auto degenerate = vectorator::resolve_content_box(2, 10, -4, -34);
+    expect((degenerate.x == 0) && (degenerate.y == 0) &&
+        (degenerate.width == 0) && (degenerate.height == 0),
+        "degenerate window sizes clamp content dimensions to zero");
+
+    /* Expanded maximised move area extends 5 px into content rows 0..4 */
+    expect(!maximised.contains(100, -10) && !maximised.contains(100, -1),
+        "titlebar pixels remain outside the subtracted content box");
+    expect(maximised.contains(100, 0) && maximised.contains(100, 4) &&
+        maximised.contains(799, 599),
+        "content rows below the titlebar fall inside the subtracted content box");
+    expect(!floating.contains(-1, 100) && !floating.contains(800, 100) &&
+        !floating.contains(100, 600),
+        "left, right, and bottom borders remain outside the subtracted content box");
+}
 }
 
 int main()
@@ -684,5 +738,7 @@ int main()
     test_axis_actions();
     test_double_click_boundary();
     test_titlebar_drag_clears_double_click();
+    test_title_area_height_avoids_content_overlap();
+    test_content_box_and_region_subtraction();
     return failures == 0 ? 0 : 1;
 }

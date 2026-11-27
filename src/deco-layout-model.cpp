@@ -1,6 +1,7 @@
 #include "deco-layout-model.hpp"
 
 #include <algorithm>
+#include <limits>
 #include <sstream>
 #include <utility>
 
@@ -79,6 +80,27 @@ bool layout_bounds_t::contains(int px, int py) const
     return (width > 0) && (height > 0) && (px >= x) && (py >= y) &&
            (static_cast<std::int64_t>(px) < static_cast<std::int64_t>(x) + width) &&
            (static_cast<std::int64_t>(py) < static_cast<std::int64_t>(y) + height);
+}
+
+int resolve_title_area_height(int title_height, int border, bool maximized)
+{
+    const std::int64_t height = static_cast<std::int64_t>(title_height) +
+        (maximized ? 0 : static_cast<std::int64_t>(border) / 2);
+    return static_cast<int>(std::clamp<std::int64_t>(height, 1,
+        std::numeric_limits<int>::max()));
+}
+
+layout_bounds_t resolve_content_box(int total_width, int total_height,
+    int offset_x, int offset_y)
+{
+    const std::int64_t side  = -static_cast<std::int64_t>(offset_x);
+    const std::int64_t width = std::clamp<std::int64_t>(
+        static_cast<std::int64_t>(total_width) - 2 * side, 0,
+        std::numeric_limits<int>::max());
+    const std::int64_t height = std::clamp<std::int64_t>(
+        static_cast<std::int64_t>(total_height) + static_cast<std::int64_t>(offset_y) - side,
+        0, std::numeric_limits<int>::max());
+    return {0, 0, static_cast<int>(width), static_cast<int>(height)};
 }
 
 layout_input_adapter_t::layout_input_adapter_t(
