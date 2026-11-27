@@ -562,17 +562,135 @@ h3 {
 .workflow-note {
   margin-bottom: 0;
 }
-.install {
+.install-grid {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: clamp(2rem, 4vw, 4rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0;
+  margin: 2rem 0 1.5rem;
+  list-style: none;
 }
-#install > div:first-child {
-  align-self: start;
+@media (min-width: 744px) {
+  .install-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .install-grid > li {
+    grid-column: span 2;
+  }
 }
-.install p {
-  max-width: 30rem;
+@media (min-width: 744px) and (max-width: 999.98px) {
+  .install-tile > .arrow-up-right {
+    display: none;
+  }
+}
+.install-grid > li {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Each tile takes its tint from the brand colour of its repository logo. */
+.install-tile {
+  --tile-brand: var(--mu-primary);
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  min-height: 5.75rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--mu-muted-border-color);
+  border-radius: 0.75rem;
+  background: var(--mu-card-background-color);
+  box-shadow: var(--mu-card-box-shadow);
+  color: var(--mu-color);
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+a.install-tile:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--tile-brand) 55%, var(--mu-muted-border-color));
+  background: color-mix(in srgb, var(--tile-brand) 8%, var(--mu-card-background-color));
+  color: var(--mu-color);
+  text-decoration: none;
+}
+a.install-tile:focus-visible {
+  outline-offset: 2px;
+}
+/* The muted lines take the heading colour on the tint, to keep their contrast. */
+a.install-tile:is(:hover, :focus-visible) :is(.install-platform, .install-host) {
+  color: var(--mu-h2-color);
+}
+.install-tile[data-repo="apt"] {
+  --tile-brand: #e95420;
+}
+.install-tile[data-repo="rpm"] {
+  --tile-brand: #ee0000;
+}
+.install-tile[data-repo="pkg"] {
+  --tile-brand: #1793d1;
+}
+.install-logo {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+}
+.install-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+.install-platform {
+  color: var(--mu-muted-color);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.install-name {
+  color: var(--mu-h2-color);
+  font-size: 1.02rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.install-host {
+  margin-top: 0.1rem;
+  color: var(--mu-muted-color);
+  font-family: var(--mu-font-family-monospace);
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+}
+.arrow-up-right {
+  --icon: url("https://cdn.jsdelivr.net/npm/@primer/octicons@19.36.0/build/svg/arrow-up-right-16.svg");
+}
+.install-tile > .arrow-up-right {
+  flex: 0 0 auto;
+  color: var(--mu-muted-color);
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+a.install-tile:is(:hover, :focus-visible) > .arrow-up-right {
+  color: var(--tile-brand);
+  transform: translate(2px, -2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-tile,
+  .install-tile > .arrow-up-right {
+    transition: none;
+  }
+  a.install-tile:is(:hover, :focus-visible) > .arrow-up-right {
+    transform: none;
+  }
+}
+.install-note {
+  color: var(--mu-muted-color);
+  font-size: 0.92rem;
+  margin-bottom: 0;
 }
 .muted {
   color: var(--mu-muted-color);
@@ -634,10 +752,9 @@ h3 {
   display: flex;
   gap: 1.5rem;
   flex-wrap: wrap;
-  margin-top: 1.25rem;
+  margin-top: 1rem;
 }
 .site-hero > *,
-.install > *,
 .steps > li {
   min-width: 0;
 }
@@ -855,8 +972,7 @@ h3 {
     gap: 2rem;
     padding-block: 3.5rem;
   }
-  .features,
-  .install {
+  .features {
     gap: 2.5rem;
   }
 }
@@ -877,8 +993,7 @@ h3 {
     row-gap: 0.25rem;
   }
   .site-hero,
-  .features,
-  .install {
+  .features {
     grid-template-columns: 1fr;
     gap: 2.25rem;
   }

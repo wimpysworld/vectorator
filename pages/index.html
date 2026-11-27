@@ -104,55 +104,52 @@
       </section>
 
       <section id="install" class="install section-rule" aria-labelledby="install-title">
-        <div>
-          <p class="eyebrow">Installation and configuration</p>
-          <h2 id="install-title">Build and enable Vectorator</h2>
-          <p>Choose the Git branch that matches your installed Wayfire version. Set <code>--prefix</code> to match your Wayfire installation.</p>
-          <div class="install-links">
-            <a class="text-link" href="https://github.com/wimpysworld/vectorator?tab=readme-ov-file">Read the README <span class="octicon inline-icon link-external" aria-hidden="true"></span></a>
-            <a class="text-link" href="https://github.com/wimpysworld/vectorator/wiki">Browse the wiki <span class="octicon inline-icon link-external" aria-hidden="true"></span></a>
-          </div>
+        <div class="section-heading">
+          <p class="eyebrow">Install</p>
+          <h2 id="install-title">Install Vectorator</h2>
+          <p>Choose your platform. Each repository is signed, and its page gives the setup steps and keeps Vectorator up to date.</p>
         </div>
-        <div class="accordion install-options">
-          <details open>
-            <summary>Build for Wayfire 0.11 and later (main)</summary>
-            <p>Requires Wayfire 0.11 or later, Cairo, <code>librsvg-2.0</code>, and GLM.</p>
-            <pre><code translate="no">git clone https://github.com/wimpysworld/vectorator.git
-cd vectorator
-meson setup build --prefix=/usr
-ninja -C build
-sudo ninja -C build install</code></pre>
-            <p>Installs <code>libvectorator.so</code>, <code>vectorator.xml</code>, bundled SVG buttons, and <code>plugin-vectorator.svg</code> to the Wayfire icon directory.</p>
-          </details>
-          <details>
-            <summary>Build for Wayfire 0.10.1 (wayfire-0.10)</summary>
-            <p>Requires Wayfire 0.10.1, Cairo, and <code>librsvg-2.0</code>.</p>
-            <pre><code translate="no">git clone -b wayfire-0.10 https://github.com/wimpysworld/vectorator.git
-cd vectorator
-meson setup build --prefix=/usr
-ninja -C build
-sudo ninja -C build install</code></pre>
-            <p>Installs <code>libvectorator.so</code>, <code>vectorator.xml</code>, bundled SVG buttons, and <code>plugin-vectorator.svg</code> under <code>share/wcm/icons</code>.</p>
-          </details>
-          <details>
-            <summary>Enable in wayfire.ini</summary>
-            <p>Disable other decorator plugins, add <code>vectorator</code> to <code>[core]</code>, and restart Wayfire.</p>
-            <pre><code translate="no">[core]
-plugins = command move resize vectorator
-
-[vectorator]
-title_height = 0
-button_size = 0
-rounded_corner_radius = 5</code></pre>
-            <p>All option names use the <code>vectorator/</code> prefix in the Wayfire option API. Geometry, colour, and SVG changes apply live without a restart.</p>
-          </details>
-          <details>
-            <summary>Pair with winshadows for window shadows</summary>
-            <p>Vectorator does not draw built-in window shadows or titlebar background effects. Enable Wayfire's external <code>winshadows</code> plugin when you want window shadows.</p>
-            <pre><code translate="no">[core]
-plugins = command move resize vectorator winshadows</code></pre>
-            <p>Remove legacy <code>shadow_radius</code>, <code>shadow_color</code>, and <code>maximized_shadows</code> keys from <code>[vectorator]</code>.</p>
-          </details>
+        <!-- Install tiles: one per package repository. -->
+        <ul class="install-grid">
+          <li>
+            <a class="install-tile" data-repo="apt" href="https://apt.wimpys.world/#vectorator">
+              <img class="install-logo" src="https://apt.wimpys.world/logo.svg" alt="" width="36" height="36" decoding="async">
+              <span class="install-text">
+                <span class="install-platform">Linux</span>
+                <span class="install-name">Debian and Ubuntu</span>
+                <span class="install-host" translate="no">apt.wimpys.world</span>
+              </span>
+              <span class="octicon inline-icon arrow-up-right" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="install-tile" data-repo="rpm" href="https://rpm.wimpys.world/#vectorator">
+              <img class="install-logo" src="https://rpm.wimpys.world/logo.svg" alt="" width="36" height="36" decoding="async">
+              <span class="install-text">
+                <span class="install-platform">Linux</span>
+                <span class="install-name">Fedora and openSUSE</span>
+                <span class="install-host" translate="no">rpm.wimpys.world</span>
+              </span>
+              <span class="octicon inline-icon arrow-up-right" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="install-tile" data-repo="pkg" href="https://pkg.wimpys.world/#vectorator">
+              <img class="install-logo" src="https://pkg.wimpys.world/logo.svg" alt="" width="36" height="36" decoding="async">
+              <span class="install-text">
+                <span class="install-platform">Linux</span>
+                <span class="install-name">Arch Linux</span>
+                <span class="install-host" translate="no">pkg.wimpys.world</span>
+              </span>
+              <span class="octicon inline-icon arrow-up-right" aria-hidden="true"></span>
+            </a>
+          </li>
+        </ul>
+        <p class="install-note">Packages target Ubuntu 26.04 LTS (Wayfire <code>0.10</code>), Fedora 44 (Wayfire <code>0.10</code>), and Arch Linux (Wayfire <code>0.11</code>).</p>
+        <div class="install-links">
+          <a class="text-link" href="https://github.com/wimpysworld/vectorator/wiki/Installation-and-Branches#nixos-flake-overlay">NixOS flake overlay <span class="octicon inline-icon link-external" aria-hidden="true"></span></a>
+          <a class="text-link" href="https://github.com/wimpysworld/vectorator/wiki/Installation-and-Branches#build-and-install-with-meson">Build from source <span class="octicon inline-icon link-external" aria-hidden="true"></span></a>
+          <a class="text-link" href="https://github.com/wimpysworld/vectorator/wiki/Installation-and-Branches">Installation and branches <span class="octicon inline-icon link-external" aria-hidden="true"></span></a>
         </div>
       </section>
 
