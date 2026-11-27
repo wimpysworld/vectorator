@@ -1,1 +1,1 @@
-[Vectorator](https://vectorator.wimpys.world) | [Repository](https://github.com/wimpysworld/vectorator) | [Issues](https://github.com/wimpysworld/vectorator/issues) | Edit these pages in the repository's `wiki/` directory.
+[Wiki home](Home) | [Vectorator](https://vectorator.wimpys.world) | [Repository](https://github.com/wimpysworld/vectorator) | [Issues](https://github.com/wimpysworld/vectorator/issues) | Edit these pages in the repository's `wiki/` directory.
