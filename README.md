@@ -1,29 +1,64 @@
+<!-- tailor:social-header:start -->
 <p align="center">
-  <img src="pages/icon.svg" alt="Vectorator icon" width="96" height="96">
+  <a href="https://vectorator.wimpys.world"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/hero-dark.svg"><img src="pages/social/hero-light.svg" alt="Vectorator"></picture></a>
 </p>
+<!-- tailor:social-header:end -->
 
-# Vectorator
+<!-- tailor:social-links:start -->
+<p align="center">
+  <a href="https://bsky.app/profile/wimpys.world"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/link-bluesky-dark.svg"><img src="pages/social/link-bluesky-light.svg" alt="Bluesky"></picture></a>
+  <a href="https://wimpysworld.social/@martin"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/link-mastodon-dark.svg"><img src="pages/social/link-mastodon-light.svg" alt="Mastodon"></picture></a>
+  <a href="https://linkedin.com/in/martinwimpress"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/link-linkedin-dark.svg"><img src="pages/social/link-linkedin-light.svg" alt="LinkedIn"></picture></a>
+</p>
+<!-- tailor:social-links:end -->
+
+<!-- tailor:social-community:start -->
+<p align="center">
+  <a href="https://discord.com/invite/vUsydfP"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/vectorator/social-assets/community-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/vectorator/social-assets/community-light.svg" alt="Discord community"></picture></a>
+</p>
+<!-- tailor:social-community:end -->
 
 Vectorator is a configurable vector window decorator plugin for [Wayfire](https://wayfire.org). It draws scale-aware SVG window controls, HiDPI-sharp titlebar text, rounded floating corners, and square maximised frames.
 
-## Highlights
+## Features
 
 - **Scale-aware SVG window controls:** Bundled Catppuccin Mocha controls cover every active, inactive, hover, and pressed state. Custom SVG masks recolour to your palette, and missing files fall back to procedural drawing.
 - **HiDPI-sharp geometry and titlebar text:** Logical pixel sizes stay constant across output scales. Cairo renders at the device scale, and Pango centres and ellipsises long titles.
 - **Smart tiling and CSD shading:** Floating windows use rounded corners and maximised frames use square corners. Partially tiled windows keep resize handles, shaded client-side decoration (CSD) windows keep their top shadow offset, and translucent windows cut out the content region.
 - **Wayfire Config Manager integration:** Vectorator installs `vectorator.xml` and `plugin-vectorator.svg` under **Effects** in Wayfire Config Manager (WCM) with live-reloaded options.
 
+<!-- tailor:social-stats:start -->
+<p align="center">
+  <a href="https://github.com/wimpysworld/vectorator/pulse"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/vectorator/social-assets/stats-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/vectorator/social-assets/stats-light.svg" alt="Vectorator statistics"></picture></a>
+</p>
+<!-- tailor:social-stats:end -->
+
 ## Install
 
-| | Platform | Repository |
-| :-: | --- | --- |
-| <img src="https://apt.wimpys.world/logo.svg" width="32" height="32" alt=""> | Debian and Ubuntu | [apt.wimpys.world](https://apt.wimpys.world/#vectorator) |
-| <img src="https://rpm.wimpys.world/logo.svg" width="32" height="32" alt=""> | Fedora and openSUSE | [rpm.wimpys.world](https://rpm.wimpys.world/#vectorator) |
-| <img src="https://pkg.wimpys.world/logo.svg" width="32" height="32" alt=""> | Arch Linux | [pkg.wimpys.world](https://pkg.wimpys.world/#vectorator) |
+First-party signed package repositories are published for Linux through [wimpys.world](https://wimpys.world/). Choose your platform below for setup instructions and automatic updates.
 
-Each repository is signed, and its page gives the setup steps and keeps Vectorator up to date.
+<!-- tailor:social-packages:start -->
+<p align="center">
+  <a href="https://apt.wimpys.world/#vectorator"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/pkg-apt-dark.svg"><img src="pages/social/pkg-apt-light.svg" alt="Debian and Ubuntu"></picture></a>
+  <a href="https://rpm.wimpys.world/#vectorator"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/pkg-rpm-dark.svg"><img src="pages/social/pkg-rpm-light.svg" alt="Fedora and openSUSE"></picture></a>
+  <a href="https://pkg.wimpys.world/#vectorator"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/pkg-pkg-dark.svg"><img src="pages/social/pkg-pkg-light.svg" alt="Arch Linux"></picture></a>
+</p>
+<!-- tailor:social-packages:end -->
 
-Packages target Ubuntu 26.04 LTS (Wayfire `0.10`), Fedora 44 (Wayfire `0.10`), and Arch Linux (Wayfire `0.11`). For NixOS (flake overlay) or source builds, see [Installation and branches](https://github.com/wimpysworld/vectorator/wiki/Installation-and-Branches).
+Packages target Ubuntu 26.04 LTS (Wayfire `0.10`), Fedora 44 (Wayfire `0.10`), and Arch Linux (Wayfire `0.11`).
+
+<details>
+<summary><strong>NixOS (flake overlay) and source builds</strong> - install via flake overlay or build with Meson</summary>
+
+Vectorator exposes `overlays.default` in its repository flake instead of publishing to `nix.wimpys.world`. For NixOS flake overlay setup, `main` and `wayfire-0.10` branch compatibility, and Meson build steps, see [Installation and branches](https://github.com/wimpysworld/vectorator/wiki/Installation-and-Branches).
+
+</details>
+
+<!-- tailor:social-sponsors:start -->
+<p align="center">
+  <a href="https://github.com/sponsors/flexiondotorg"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/sponsors-dark.svg"><img src="pages/social/sponsors-light.svg" alt="Vectorator sponsors"></picture></a>
+</p>
+<!-- tailor:social-sponsors:end -->
 
 ## Configure
 
@@ -52,3 +87,21 @@ Change sizes, colours, SVG masks, and shading live under **Effects** > **Vectora
 ## Licence and credit
 
 Vectorator is a fork of [Pixdecor](https://github.com/soreau/pixdecor) by Scott Moreau, which also credits Ilia Bozhinov and Andrew Pliatsikas. Vectorator keeps Pixdecor's [MIT licence](LICENSE).
+
+<!-- tailor:social-stars:start -->
+<p align="center">
+  <a href="https://github.com/wimpysworld/vectorator/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/vectorator/social-assets/stars-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/vectorator/social-assets/stars-light.svg" alt="Vectorator star history"></picture></a>
+</p>
+<!-- tailor:social-stars:end -->
+
+<!-- tailor:social-contributors:start -->
+<p align="center">
+  <a href="https://github.com/wimpysworld/vectorator/graphs/contributors"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wimpysworld/vectorator/social-assets/contributors-dark.svg"><img src="https://raw.githubusercontent.com/wimpysworld/vectorator/social-assets/contributors-light.svg" alt="Vectorator contributors"></picture></a>
+</p>
+<!-- tailor:social-contributors:end -->
+
+<!-- tailor:social-footer:start -->
+<p align="center">
+  <a href="https://tailor.wimpys.world"><picture><source media="(prefers-color-scheme: dark)" srcset="pages/social/footer-dark.svg"><img src="pages/social/footer-light.svg" alt="Fitted by Tailor"></picture></a>
+</p>
+<!-- tailor:social-footer:end -->

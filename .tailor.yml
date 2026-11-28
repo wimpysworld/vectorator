@@ -142,6 +142,14 @@ pages:
   generator: static
   path: pages
   cname: vectorator.wimpys.world
+  links:
+    website: https://wimpys.world/
+    bluesky: https://bsky.app/profile/wimpys.world
+    mastodon: "https://wimpysworld.social/@martin"
+    linkedin: https://linkedin.com/in/martinwimpress
+    discord: https://discord.com/invite/vUsydfP
+    podcast: https://linuxmatters.sh
+    github_sponsors: https://github.com/sponsors/flexiondotorg
   # branch: main
   # cname: www.example.com
   # Static only. Omit links to leave the page unchanged; {} clears its marked links.
@@ -149,6 +157,36 @@ pages:
   # links:
   #   website: https://example.com
   #   email: hello@example.com
+
+social:
+  enabled: true
+  theme: dark
+  og:
+    output: pages/og.png
+    include_preview: false
+  readme:
+    header: true
+    preferred_links:
+      - bluesky
+      - mastodon
+      - linkedin
+    community: auto
+    packages:
+      - apt
+      - rpm
+      - pkg
+    stats: true
+    star_history:
+      enabled: true
+      min_stars: 25
+      min_days: 30
+    sponsors: auto
+    contributors: true
+    demo: false
+    footer: true
+  live:
+    branch: social-assets
+    schedule: "0 4 * * *"
 
 labels:
   - name: bug
